@@ -106,10 +106,8 @@ fn renders_local_page_with_alpha_css_input_and_hide() {
     let t0 = Instant::now();
 
     // 1. Page content with alpha, and the custom CSS (injected by JavaScript after load).
-    let f = wait_frame(&h.slot, 60, |f| {
-        near(px(f, 80, 120), [255, 0, 0, 255], 2) && near(px(f, 400, 120), [255, 255, 0, 255], 2)
-    })
-    .unwrap_or_else(|last| panic!("page never rendered red + CSS yellow ({}); status {:?}", describe(&last), mgr.status(id)));
+    let f = wait_frame(&h.slot, 60, |f| near(px(f, 80, 120), [255, 0, 0, 255], 2) && near(px(f, 400, 120), [255, 255, 0, 255], 2))
+        .unwrap_or_else(|last| panic!("page never rendered red + CSS yellow ({}); status {:?}", describe(&last), mgr.status(id)));
     eprintln!("first good frame after {:?}", t0.elapsed());
     let blue = px(&f, 240, 120);
     assert!(blue[0] < 5 && blue[1] < 5 && blue[2] > 245 && (120..=136).contains(&blue[3]), "50% blue un-premultiplied: {blue:?}");
@@ -149,13 +147,11 @@ fn renders_local_page_with_alpha_css_input_and_hide() {
     h.input(&BrowserInput::MouseMove { x: 80.0, y: 120.0 });
     h.input(&BrowserInput::MouseDown { button: 1, x: 80.0, y: 120.0 });
     h.input(&BrowserInput::MouseUp { button: 1, x: 80.0, y: 120.0 });
-    wait_frame(&h.slot, 15, |f| near(px(f, 80, 120), [0, 255, 0, 255], 2))
-        .unwrap_or_else(|last| panic!("click did not reach the page ({})", describe(&last)));
+    wait_frame(&h.slot, 15, |f| near(px(f, 80, 120), [0, 255, 0, 255], 2)).unwrap_or_else(|last| panic!("click did not reach the page ({})", describe(&last)));
 
     // 4. Reload brings the page back to red.
     h.reload();
-    wait_frame(&h.slot, 30, |f| near(px(f, 80, 120), [255, 0, 0, 255], 2))
-        .unwrap_or_else(|last| panic!("reload did not reset the page ({})", describe(&last)));
+    wait_frame(&h.slot, 30, |f| near(px(f, 80, 120), [255, 0, 0, 255], 2)).unwrap_or_else(|last| panic!("reload did not reset the page ({})", describe(&last)));
 
     // 5. Hiding the layer shuts the page down (after the grace period).
     project.scene_mut(scene).unwrap().layer_mut(layer).unwrap().visible = false;
@@ -209,10 +205,14 @@ fn page_audio_reaches_mixer_ring() {
     let dir = tempfile::tempdir().unwrap();
     std::fs::write(dir.path().join("tone.wav"), tone_wav(2)).unwrap();
     let page = dir.path().join("audio.html");
-    std::fs::write(&page, r#"<!doctype html><html><body><script>
+    std::fs::write(
+        &page,
+        r#"<!doctype html><html><body><script>
 // Like an alert: the sound starts a few seconds after load, with no click.
 setTimeout(function () { var a = new Audio('tone.wav'); a.loop = true; a.play(); }, 3000);
-</script></body></html>"#).unwrap();
+</script></body></html>"#,
+    )
+    .unwrap();
 
     let rt = tokio::runtime::Runtime::new().unwrap();
     let mgr = SourceManager::new(rt.handle().clone());

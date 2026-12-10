@@ -238,7 +238,10 @@ impl WeavrApp {
         let busy = self.engine.transition_running();
         let label = format!("Transition · {}", self.project.transition.kind.label());
         child.add_enabled_ui(!busy, |ui| {
-            if theme::primary_button(ui, icon::ARROW_FAT_LINES_DOWN, &label, theme::size::TOOLBAR_BUTTON, theme::ACCENT).on_hover_text("Send the preview live   Enter").clicked() {
+            if theme::primary_button(ui, icon::ARROW_FAT_LINES_DOWN, &label, theme::size::TOOLBAR_BUTTON, theme::ACCENT)
+                .on_hover_text("Send the preview live   Enter")
+                .clicked()
+            {
                 self.studio_transition();
             }
         });
@@ -272,7 +275,11 @@ impl WeavrApp {
         };
         let mut job = egui::text::LayoutJob::default();
         job.append(&name, 0.0, egui::TextFormat::simple(theme::font::caption(), name_col));
-        job.append(&format!("   {} × {} · {} fps", map.canvas_w as u32, map.canvas_h as u32, self.settings.video.fps), 0.0, egui::TextFormat::simple(theme::font::caption(), theme::TEXT_FAINT));
+        job.append(
+            &format!("   {} × {} · {} fps", map.canvas_w as u32, map.canvas_h as u32, self.settings.video.fps),
+            0.0,
+            egui::TextFormat::simple(theme::font::caption(), theme::TEXT_FAINT),
+        );
         job.wrap = egui::text::TextWrapping::truncate_at_width(screen.width().max(60.0));
         let g = ui.ctx().fonts_mut(|f| f.layout_job(job));
         painter.galley(screen.left_bottom() + egui::vec2(0.0, 8.0), g, theme::TEXT_DIM);
@@ -453,7 +460,13 @@ impl WeavrApp {
                         painter.galley(tag.center() - g.size() * 0.5, g, Color32::WHITE);
                     }
                     if t.rotation != 0.0 && self.drag.as_ref().is_some_and(|d| d.handle == Handle::Rotate) {
-                        painter.text(knob + egui::vec2(10.0, -10.0), egui::Align2::LEFT_BOTTOM, format!("{:.0}°", t.rotation), theme::font::caption(), Color32::WHITE);
+                        painter.text(
+                            knob + egui::vec2(10.0, -10.0),
+                            egui::Align2::LEFT_BOTTOM,
+                            format!("{:.0}°", t.rotation),
+                            theme::font::caption(),
+                            Color32::WHITE,
+                        );
                     }
                 }
             }

@@ -409,23 +409,11 @@ impl Mixer {
     /// Mix one block. `inputs` maps source -> interleaved stereo samples of
     /// exactly `frames` frames (shorter inputs are treated as padded with
     /// silence). Meters are post-fader.
-    pub fn mix(
-        &mut self,
-        cfg: &MixerConfig,
-        scene: Option<SceneId>,
-        inputs: &HashMap<SourceId, Vec<f32>>,
-        frames: usize,
-        sample_rate: f32,
-    ) -> MixOutput {
+    pub fn mix(&mut self, cfg: &MixerConfig, scene: Option<SceneId>, inputs: &HashMap<SourceId, Vec<f32>>, frames: usize, sample_rate: f32) -> MixOutput {
         let ch = super::CHANNELS;
         let n = frames * ch;
         let dt = frames as f32 / sample_rate;
-        let mut out = MixOutput {
-            master: vec![0f32; n],
-            tracks: std::array::from_fn(|_| vec![0f32; n]),
-            vod: vec![0f32; n],
-            monitor: vec![0f32; n],
-        };
+        let mut out = MixOutput { master: vec![0f32; n], tracks: std::array::from_fn(|_| vec![0f32; n]), vod: vec![0f32; n], monitor: vec![0f32; n] };
         let mut used_tracks = [false; MAX_TRACKS];
         let mut peaks = HashMap::with_capacity(cfg.channels.len());
         for c in &cfg.channels {
@@ -646,7 +634,8 @@ mod tests {
         let (mic, music) = (Uuid::new_v4(), Uuid::new_v4());
         let mut cfg = cfg_with(&[mic, music]);
         cfg.limiter_enabled = true;
-        cfg.channel_mut(music).unwrap().ducking = DuckSettings { enabled: true, trigger: Some(mic), threshold_db: -30.0, amount_db: -12.0, attack_ms: 20.0, hold_ms: 0.0, release_ms: 100.0, };
+        cfg.channel_mut(music).unwrap().ducking =
+            DuckSettings { enabled: true, trigger: Some(mic), threshold_db: -30.0, amount_db: -12.0, attack_ms: 20.0, hold_ms: 0.0, release_ms: 100.0 };
         let mut m = Mixer::new();
         let mut inputs = HashMap::new();
         inputs.insert(music, vec![0.5f32; 960]);

@@ -3,8 +3,8 @@
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-use super::layout::{Crop, Rect, Transform};
 use super::effects::{BlendMode, Effect, EffectPreset};
+use super::layout::{Crop, Rect, Transform};
 use super::source::{SourceConfig, SourceId, SourceKind};
 
 pub type SceneId = Uuid;
@@ -173,21 +173,11 @@ impl Scene {
     }
     /// Topmost visible, unlocked layer under a canvas point.
     pub fn hit_test(&self, canvas: Canvas, x: f32, y: f32) -> Option<LayerId> {
-        self.layers
-            .iter()
-            .rev()
-            .filter(|l| l.shown_on(canvas) && !l.locked)
-            .find(|l| l.transform(canvas).contains(x, y))
-            .map(|l| l.id)
+        self.layers.iter().rev().filter(|l| l.shown_on(canvas) && !l.locked).find(|l| l.transform(canvas).contains(x, y)).map(|l| l.id)
     }
     /// Every unlocked, visible layer under the point, topmost first.
     pub fn hits_at(&self, canvas: Canvas, x: f32, y: f32) -> Vec<LayerId> {
-        self.layers
-            .iter()
-            .rev()
-            .filter(|l| l.shown_on(canvas) && !l.locked && l.transform(canvas).contains(x, y))
-            .map(|l| l.id)
-            .collect()
+        self.layers.iter().rev().filter(|l| l.shown_on(canvas) && !l.locked && l.transform(canvas).contains(x, y)).map(|l| l.id).collect()
     }
     /// The layer a click/drag at the point should grab: the selected layer
     /// when the point is inside it (so a full-canvas overlay on top doesn't

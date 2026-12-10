@@ -131,11 +131,7 @@ pub fn parse_flags(args: &[String], env: impl Fn(&str) -> Option<String>) -> Lau
     f.xwayland = truthy(env("WEAVR_XWAYLAND"));
     let mut it = args.iter().skip(1);
     while let Some(a) = it.next() {
-        let val = if a == "--backend" {
-            it.next().cloned()
-        } else {
-            a.strip_prefix("--backend=").map(str::to_string)
-        };
+        let val = if a == "--backend" { it.next().cloned() } else { a.strip_prefix("--backend=").map(str::to_string) };
         if a == "--backend" || a.starts_with("--backend=") {
             match val.as_deref().and_then(BackendChoice::parse) {
                 Some(b) => f.backend = Some(b),
@@ -173,12 +169,7 @@ impl Platform {
             .ok()
             .and_then(|s| DriverVersion::parse(s.trim()))
             .or_else(|| std::fs::read_to_string(root.join("proc/driver/nvidia/version")).ok().and_then(|s| DriverVersion::from_proc(&s)));
-        Self {
-            wayland: env("WAYLAND_DISPLAY").is_some(),
-            x11: env("DISPLAY").is_some(),
-            hyprland: env("HYPRLAND_INSTANCE_SIGNATURE").is_some(),
-            nvidia_driver,
-        }
+        Self { wayland: env("WAYLAND_DISPLAY").is_some(), x11: env("DISPLAY").is_some(), hyprland: env("HYPRLAND_INSTANCE_SIGNATURE").is_some(), nvidia_driver }
     }
 }
 

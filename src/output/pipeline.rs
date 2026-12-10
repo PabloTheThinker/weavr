@@ -27,9 +27,9 @@ use parking_lot::Mutex;
 use uuid::Uuid;
 
 use super::encoder::{apply_properties, choose_audio_encoder, choose_encoder_for, choose_video_encoder, VideoCodec, VideoEncoder};
-use crate::capture::gst_util::{self, try_set};
 use super::tracks::{chapter_spans, ffmetadata, Chapter};
 use crate::audio::mixer::{Bus, MixOutput};
+use crate::capture::gst_util::{self, try_set};
 use crate::config::{EncoderSettings, Settings};
 use crate::model::Canvas;
 use crate::render::ReadFrame;
@@ -38,12 +38,20 @@ use crate::render::ReadFrame;
 pub enum BranchKind {
     /// `encoder`: None shares the canvas' H.264 stream; Some runs a separate
     /// encoder (HEVC, or a different bitrate) fed from the raw tee.
-    Recording { path: PathBuf, remux_to_mp4: bool, encoder: Option<RecordingEncoder> },
-    Rtmp { destination: Uuid },
+    Recording {
+        path: PathBuf,
+        remux_to_mp4: bool,
+        encoder: Option<RecordingEncoder>,
+    },
+    Rtmp {
+        destination: Uuid,
+    },
     /// Encoded packets into the in-memory replay ring (see `replay`).
     Replay,
     /// Raw canvas frames into a v4l2loopback device (see `vcam`).
-    VirtualCamera { device: PathBuf },
+    VirtualCamera {
+        device: PathBuf,
+    },
 }
 
 /// A recording's own encoder (see [`BranchKind::Recording`]).
@@ -361,9 +369,7 @@ impl OutputPipeline {
         let mut with_audio = true;
         // Extra audio queues/pads for multitrack recordings.
         let extra = |n: usize| -> String {
-            (0..n)
-                .map(|i| format!(" queue name=aq{i} max-size-buffers=0 max-size-bytes=0 max-size-time=3000000000 ! mux.audio_{}", i + 1))
-                .collect()
+            (0..n).map(|i| format!(" queue name=aq{i} max-size-buffers=0 max-size-bytes=0 max-size-time=3000000000 ! mux.audio_{}", i + 1)).collect()
         };
         let n_extra = if matches!(kind, BranchKind::Recording { .. }) { self.extra_audio.len() } else { 0 };
         let (id, desc) = match &kind {

@@ -84,7 +84,9 @@ impl WeavrApp {
                 if rec {
                     ui.painter().rect_stroke(r.rect, theme::radius::CONTROL, egui::Stroke::new(1.0, theme::REC), egui::StrokeKind::Inside);
                 }
-                if r.on_hover_text(theme::with_shortcut(if rec { "Stop recording" } else { "Start recording" }, self.hotkey_for("toggle_recording").as_deref())).clicked() {
+                if r.on_hover_text(theme::with_shortcut(if rec { "Stop recording" } else { "Start recording" }, self.hotkey_for("toggle_recording").as_deref()))
+                    .clicked()
+                {
                     self.toggle_record();
                 }
                 self.replay_ui(ui);
@@ -158,7 +160,10 @@ impl WeavrApp {
         let held = self.engine.outputs.replay_buffered().iter().map(|(_, d)| d.as_secs()).min().unwrap_or(0);
         let text = if active { format!("Clip {}s", held.min(want)) } else { "Clip".to_string() };
         let tip = if active {
-            theme::with_shortcut(&format!("Save the last {want} s to the recording folder (right-click to turn the buffer off)"), self.hotkey_for("save_clip").as_deref())
+            theme::with_shortcut(
+                &format!("Save the last {want} s to the recording folder (right-click to turn the buffer off)"),
+                self.hotkey_for("save_clip").as_deref(),
+            )
         } else {
             "Start the replay buffer: keeps the last seconds in memory so you can save a clip".to_string()
         };
@@ -212,7 +217,11 @@ impl WeavrApp {
         use crate::control::Request;
         match req {
             Request::StartReplay => {
-                if self.engine.outputs.replay_active() || self.start_replay() { Ok(()) } else { Err("replay buffer did not start".into()) }
+                if self.engine.outputs.replay_active() || self.start_replay() {
+                    Ok(())
+                } else {
+                    Err("replay buffer did not start".into())
+                }
             }
             Request::StopReplay => {
                 self.engine.outputs.stop_replay();
@@ -279,7 +288,11 @@ impl WeavrApp {
                 if !self.engine.outputs.is_recording() {
                     self.toggle_record();
                 }
-                if self.engine.outputs.is_recording() { Ok(()) } else { Err("recording did not start".into()) }
+                if self.engine.outputs.is_recording() {
+                    Ok(())
+                } else {
+                    Err("recording did not start".into())
+                }
             }
             Action::StopRecording => {
                 if self.engine.outputs.is_recording() {
@@ -289,7 +302,11 @@ impl WeavrApp {
             }
             Action::GoLive => {
                 self.go_live();
-                if self.engine.outputs.any_streaming() { Ok(()) } else { Err("no destination started".into()) }
+                if self.engine.outputs.any_streaming() {
+                    Ok(())
+                } else {
+                    Err("no destination started".into())
+                }
             }
             Action::EndStream => {
                 self.end_stream();
@@ -297,7 +314,11 @@ impl WeavrApp {
             }
             Action::ToggleReplay => self.handle_extra_request(crate::control::Request::ToggleReplay),
             Action::SaveClip => {
-                if self.save_clip() { Ok(()) } else { Err("no clip saved".into()) }
+                if self.save_clip() {
+                    Ok(())
+                } else {
+                    Err("no clip saved".into())
+                }
             }
             Action::AddChapter => self.add_chapter(None).inspect_err(|e| self.toast(e.clone())),
             Action::ToggleVirtualCamera => self.toggle_virtual_camera(),
@@ -309,9 +330,10 @@ impl WeavrApp {
                 None => Err(format!("there is no scene {n}")),
             },
             Action::ToggleMute(src) => {
-                let id = uuid::Uuid::parse_str(&src).ok().filter(|id| self.project.source(*id).is_some()).or_else(|| {
-                    self.project.sources.iter().find(|s| s.name.eq_ignore_ascii_case(&src)).map(|s| s.id)
-                });
+                let id = uuid::Uuid::parse_str(&src)
+                    .ok()
+                    .filter(|id| self.project.source(*id).is_some())
+                    .or_else(|| self.project.sources.iter().find(|s| s.name.eq_ignore_ascii_case(&src)).map(|s| s.id));
                 match id {
                     Some(id) => {
                         self.project.audio.toggle_muted(id, self.project.active_scene);

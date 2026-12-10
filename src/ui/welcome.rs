@@ -93,12 +93,24 @@ impl WeavrApp {
                     for (i, (t, g)) in SceneTemplate::ALL.into_iter().zip([icon::CHATS_CIRCLE, icon::GAME_CONTROLLER, icon::CODE]).enumerate() {
                         let (rect, r) = theme::list_row(ui, 44.0, pick == i, egui::Sense::click());
                         let p = ui.painter();
-                        p.text(rect.left_center() + egui::vec2(20.0, 0.0), egui::Align2::CENTER_CENTER, g, theme::font::icon(theme::font::ICON), if pick == i { theme::TEXT } else { theme::TEXT_DIM });
+                        p.text(
+                            rect.left_center() + egui::vec2(20.0, 0.0),
+                            egui::Align2::CENTER_CENTER,
+                            g,
+                            theme::font::icon(theme::font::ICON),
+                            if pick == i { theme::TEXT } else { theme::TEXT_DIM },
+                        );
                         p.text(egui::pos2(rect.left() + 40.0, rect.top() + 7.0), egui::Align2::LEFT_TOP, t.label(), theme::font::body(), theme::TEXT);
                         let blurb = theme::truncated(ui, t.blurb(), theme::font::caption(), theme::TEXT_DIM, rect.width() - 56.0);
                         p.galley(egui::pos2(rect.left() + 40.0, rect.top() + 24.0), blurb, theme::TEXT_DIM);
                         if pick == i {
-                            p.text(rect.right_center() - egui::vec2(14.0, 0.0), egui::Align2::CENTER_CENTER, icon::CHECK, theme::font::icon(theme::font::ICON_DENSE), theme::ACCENT_TEXT);
+                            p.text(
+                                rect.right_center() - egui::vec2(14.0, 0.0),
+                                egui::Align2::CENTER_CENTER,
+                                icon::CHECK,
+                                theme::font::icon(theme::font::ICON_DENSE),
+                                theme::ACCENT_TEXT,
+                            );
                         }
                         let r = r.on_hover_cursor(egui::CursorIcon::PointingHand);
                         if r.double_clicked() {
@@ -185,7 +197,13 @@ impl WeavrApp {
         let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("drop-hint")));
         painter.rect_filled(screen, 0, egui::Color32::from_black_alpha(140));
         painter.rect_stroke(screen.shrink(12.0), theme::radius::SHEET, egui::Stroke::new(2.0, theme::ACCENT_TEXT), egui::StrokeKind::Inside);
-        painter.text(screen.center(), egui::Align2::CENTER_CENTER, format!("{}  Drop to add as a layer", icon::DOWNLOAD_SIMPLE), theme::font::title3(), theme::TEXT);
+        painter.text(
+            screen.center(),
+            egui::Align2::CENTER_CENTER,
+            format!("{}  Drop to add as a layer", icon::DOWNLOAD_SIMPLE),
+            theme::font::title3(),
+            theme::TEXT,
+        );
     }
 }
 

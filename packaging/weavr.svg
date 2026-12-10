@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect width="256" height="256" rx="58" fill="#1C1C1F"/>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="104,68 152,188 200,68" stroke="#ECECEE" stroke-width="24"/>
-    <line x1="116" y1="158" x2="140" y2="98" stroke="#1C1C1F" stroke-width="40" stroke-linecap="butt"/>
-    <polyline points="56,68 104,188 152,68" stroke="#ECECEE" stroke-width="24"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect x="16" y="16" width="224" height="224" rx="52" fill="#1C1C1F"/><g transform="translate(25.60 25.60) scale(0.8000)"><path fill="#ECECEE" d="M98.00 162.55 L51.81 64.00 L24.19 64.00 L84.19 192.00 L111.81 192.00 L123.58 166.88 L109.78 137.42 Z M171.81 64.00 L144.19 64.00 L132.42 89.12 L146.22 118.58 Z"/><path fill="#1F6FEB" d="M84.19 64.00 L111.81 64.00 L158.00 162.55 L204.19 64.00 L231.81 64.00 L171.81 192.00 L144.19 192.00 Z"/></g></svg>

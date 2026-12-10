@@ -111,13 +111,8 @@ impl WeavrApp {
             });
         });
 
-        let channels: Vec<(SourceId, String)> = self
-            .project
-            .audio
-            .channels
-            .iter()
-            .filter_map(|c| self.project.source(c.source).map(|s| (c.source, s.name.clone())))
-            .collect();
+        let channels: Vec<(SourceId, String)> =
+            self.project.audio.channels.iter().filter_map(|c| self.project.source(c.source).map(|s| (c.source, s.name.clone()))).collect();
         if channels.is_empty() {
             ui.horizontal(|ui| {
                 ui.add_space(theme::sp::S);
@@ -161,7 +156,13 @@ impl WeavrApp {
         let (name_r, name_resp) = ui.allocate_exact_size(egui::vec2(150.0, 24.0), egui::Sense::hover());
         {
             let p = ui.painter();
-            p.text(name_r.left_center() + egui::vec2(7.0, 0.0), egui::Align2::CENTER_CENTER, glyph, theme::font::icon(theme::font::ICON_DENSE), theme::TEXT_DIM);
+            p.text(
+                name_r.left_center() + egui::vec2(7.0, 0.0),
+                egui::Align2::CENTER_CENTER,
+                glyph,
+                theme::font::icon(theme::font::ICON_DENSE),
+                theme::TEXT_DIM,
+            );
             let extra = if has_override { 14.0 } else { 0.0 };
             let g = theme::truncated(ui, name, theme::font::body(), if muted { theme::TEXT_DIM } else { theme::TEXT }, name_r.width() - 22.0 - extra);
             let gw = g.size().x;

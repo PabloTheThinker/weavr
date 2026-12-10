@@ -1,6 +1,6 @@
 [package]
 name = "weavr"
-version = "0.1.0"
+version = "1.3.0"
 edition = "2021"
 description = "Weavr: a Meld Studio-style live streaming and recording studio for Linux (Wayland), written in Rust"
 license = "MIT"
@@ -55,6 +55,6 @@ opt-level = 1
 
 # egui-wgpu 0.38.0 with one Weavr patch: debounced swapchain reconfiguration
 # on resize (vendor/egui-wgpu/src/resize_gate.rs), a guard for the NVIDIA 620
-# Wayland swapchain bugs. See README › Troubleshooting › NVIDIA.
+# Wayland swapchain bugs. See docs/troubleshooting.md (NVIDIA on Wayland).
 [patch.crates-io]
 egui-wgpu = { path = "vendor/egui-wgpu" }

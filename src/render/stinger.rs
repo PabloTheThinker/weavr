@@ -104,10 +104,7 @@ impl Drop for StingerPlayer {
 pub fn configured_path(p: &Project) -> Option<String> {
     let l = &p.transition;
     let pt = p.portrait_transition.as_ref().unwrap_or(l);
-    [l, pt]
-        .into_iter()
-        .find(|s| s.kind == TransitionKind::Stinger && !s.stinger.path.trim().is_empty())
-        .map(|s| s.stinger.path.trim().to_string())
+    [l, pt].into_iter().find(|s| s.kind == TransitionKind::Stinger && !s.stinger.path.trim().is_empty()).map(|s| s.stinger.path.trim().to_string())
 }
 
 /// Video-thread side: keeps a player ready and feeds its frames.

@@ -35,7 +35,9 @@ use tokio_tungstenite::tungstenite::Message;
 pub enum Request {
     GetState,
     /// Scene name (case-insensitive) or id.
-    SwitchScene { scene: String },
+    SwitchScene {
+        scene: String,
+    },
     StartRecording,
     StopRecording,
     ToggleRecording,
@@ -49,13 +51,22 @@ pub enum Request {
         destination: Option<String>,
     },
     /// Source name or id.
-    SetMute { source: String, muted: bool },
-    ToggleMute { source: String },
+    SetMute {
+        source: String,
+        muted: bool,
+    },
+    ToggleMute {
+        source: String,
+    },
     /// Studio mode on/off.
-    SetStudioMode { enabled: bool },
+    SetStudioMode {
+        enabled: bool,
+    },
     /// Studio mode: stage a scene (name or id) in the preview; turns Studio
     /// mode on if needed.
-    SetStagedScene { scene: String },
+    SetStagedScene {
+        scene: String,
+    },
     /// Studio mode: send the staged scene live with the current transition.
     Transition,
     /// Change the transition. `kind`: Cut, Fade, Morph, Move, Stinger.
@@ -92,7 +103,9 @@ pub enum Request {
     },
     /// Any hotkey action by name (see `hotkeys::Action`), e.g.
     /// "toggle_virtual_camera", "scene:2", "mute:Mic".
-    Action { name: String },
+    Action {
+        name: String,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
@@ -160,12 +173,7 @@ pub struct Pending {
 
 /// Start the server on the given tokio runtime. `wake` is called after each
 /// request is queued so the UI repaints and processes it promptly.
-pub fn spawn_server(
-    rt: &tokio::runtime::Handle,
-    port: u16,
-    tx: mpsc::Sender<Pending>,
-    wake: impl Fn() + Send + Sync + Clone + 'static,
-) {
+pub fn spawn_server(rt: &tokio::runtime::Handle, port: u16, tx: mpsc::Sender<Pending>, wake: impl Fn() + Send + Sync + Clone + 'static) {
     rt.spawn(async move {
         let addr = SocketAddr::from(([127, 0, 0, 1], port));
         let listener = match TcpListener::bind(addr).await {
@@ -225,15 +233,9 @@ mod tests {
         assert_eq!(e.id, Some(serde_json::json!(7)));
         assert_eq!(e.request, Request::SwitchScene { scene: "Intro".into() });
         assert_eq!(parse(r#"{"type":"start_stream"}"#).unwrap().request, Request::StartStream { destination: None });
-        assert_eq!(
-            parse(r#"{"type":"set_mute","source":"Mic","muted":true}"#).unwrap().request,
-            Request::SetMute { source: "Mic".into(), muted: true }
-        );
+        assert_eq!(parse(r#"{"type":"set_mute","source":"Mic","muted":true}"#).unwrap().request, Request::SetMute { source: "Mic".into(), muted: true });
         assert_eq!(parse(r#"{"type":"get_state"}"#).unwrap().request, Request::GetState);
-        assert_eq!(
-            parse(r#"{"type":"set_staged_scene","scene":"BRB"}"#).unwrap().request,
-            Request::SetStagedScene { scene: "BRB".into() }
-        );
+        assert_eq!(parse(r#"{"type":"set_staged_scene","scene":"BRB"}"#).unwrap().request, Request::SetStagedScene { scene: "BRB".into() });
         assert_eq!(parse(r#"{"type":"transition"}"#).unwrap().request, Request::Transition);
         assert_eq!(
             parse(r#"{"type":"set_transition","kind":"move","duration_ms":600}"#).unwrap().request,

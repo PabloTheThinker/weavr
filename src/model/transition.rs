@@ -26,8 +26,7 @@ pub enum TransitionKind {
 }
 
 impl TransitionKind {
-    pub const ALL: [TransitionKind; 5] =
-        [TransitionKind::Cut, TransitionKind::Fade, TransitionKind::Morph, TransitionKind::Move, TransitionKind::Stinger];
+    pub const ALL: [TransitionKind; 5] = [TransitionKind::Cut, TransitionKind::Fade, TransitionKind::Morph, TransitionKind::Move, TransitionKind::Stinger];
     pub fn label(&self) -> &'static str {
         match self {
             TransitionKind::Cut => "Cut",
@@ -188,7 +187,11 @@ impl Default for TransitionSettings {
 /// Smooth ease-in-out (cubic).
 pub fn ease_in_out(t: f32) -> f32 {
     let t = t.clamp(0.0, 1.0);
-    if t < 0.5 { 4.0 * t * t * t } else { 1.0 - (-2.0 * t + 2.0).powi(3) / 2.0 }
+    if t < 0.5 {
+        4.0 * t * t * t
+    } else {
+        1.0 - (-2.0 * t + 2.0).powi(3) / 2.0
+    }
 }
 
 /// The source id the compositor uses for the stinger video's frames.
@@ -213,16 +216,7 @@ pub struct DrawItem {
 impl DrawItem {
     /// A plain opaque quad with no effects.
     pub fn new(source: SourceId, transform: Transform) -> Self {
-        Self {
-            source,
-            transform,
-            crop: Crop::default(),
-            radii: [0.0; 4],
-            opacity: 1.0,
-            flip: [false, false],
-            blend: BlendMode::Normal,
-            effects: Vec::new(),
-        }
+        Self { source, transform, crop: Crop::default(), radii: [0.0; 4], opacity: 1.0, flip: [false, false], blend: BlendMode::Normal, effects: Vec::new() }
     }
     pub fn from_layer(l: &Layer, canvas: Canvas) -> Self {
         DrawItem {
@@ -259,12 +253,7 @@ pub fn scene_items(scene: &Scene, canvas: Canvas) -> Vec<DrawItem> {
 
 /// Items with the layer name (lower-cased, trimmed) as a key for Move.
 fn keyed_items(scene: &Scene, canvas: Canvas) -> Vec<(String, DrawItem)> {
-    scene
-        .layers
-        .iter()
-        .filter(|l| l.shown_on(canvas) && l.opacity > 0.0)
-        .map(|l| (l.name.trim().to_lowercase(), DrawItem::from_layer(l, canvas)))
-        .collect()
+    scene.layers.iter().filter(|l| l.shown_on(canvas) && l.opacity > 0.0).map(|l| (l.name.trim().to_lowercase(), DrawItem::from_layer(l, canvas))).collect()
 }
 
 /// Build a frame plan. `t` is linear progress 0..1 (easing applied inside).
@@ -276,9 +265,7 @@ pub fn plan(from: Option<&Scene>, to: &Scene, canvas: Canvas, settings: &Transit
     let e = settings.easing.apply(t);
     match settings.kind {
         TransitionKind::Cut => unreachable!(),
-        TransitionKind::Fade => {
-            FramePlan::Crossfade { from: scene_items(from, canvas), to: scene_items(to, canvas), t: e.clamp(0.0, 1.0) }
-        }
+        TransitionKind::Fade => FramePlan::Crossfade { from: scene_items(from, canvas), to: scene_items(to, canvas), t: e.clamp(0.0, 1.0) },
         TransitionKind::Morph => FramePlan::Direct(morph(&scene_items(from, canvas), &scene_items(to, canvas), e)),
         TransitionKind::Move => FramePlan::Direct(move_by_name(&keyed_items(from, canvas), &keyed_items(to, canvas), e)),
         TransitionKind::Stinger => FramePlan::Stinger {
@@ -425,7 +412,11 @@ impl ActiveTransition {
     }
     fn duration(&self, c: Canvas) -> f64 {
         let s = &self.settings[c.index()];
-        if s.kind == TransitionKind::Cut { 0.0 } else { s.duration_ms as f64 }
+        if s.kind == TransitionKind::Cut {
+            0.0
+        } else {
+            s.duration_ms as f64
+        }
     }
     pub fn progress(&self, c: Canvas, now_ms: f64) -> f32 {
         let d = self.duration(c);
@@ -526,9 +517,7 @@ mod tests {
         let only_b = Uuid::new_v4();
         let a = scene_with(&[(only_a, Rect::new(0.0, 0.0, 5.0, 5.0)), (cam, Rect::new(0.0, 0.0, 100.0, 100.0))]);
         let b = scene_with(&[(cam, Rect::new(200.0, 100.0, 300.0, 300.0)), (only_b, Rect::new(1.0, 1.0, 1.0, 1.0))]);
-        let FramePlan::Direct(items) = plan(Some(&a), &b, Canvas::Landscape, &settings(TransitionKind::Morph), 0.5) else {
-            panic!()
-        };
+        let FramePlan::Direct(items) = plan(Some(&a), &b, Canvas::Landscape, &settings(TransitionKind::Morph), 0.5) else { panic!() };
         assert_eq!(items.len(), 3);
         // unmatched from-item first, fading out
         assert_eq!(items[0].source, only_a);
@@ -577,15 +566,14 @@ mod tests {
         let cam_a = Uuid::new_v4();
         let cam_b = Uuid::new_v4(); // a different camera source with the same layer name
         let logo = Uuid::new_v4();
-        let a = named(&[
-            ("Facecam", cam_a, Rect::new(0.0, 0.0, 100.0, 100.0)),
-            ("Logo", logo, Rect::new(0.0, 0.0, 10.0, 10.0)),
-        ]);
+        let a = named(&[("Facecam", cam_a, Rect::new(0.0, 0.0, 100.0, 100.0)), ("Logo", logo, Rect::new(0.0, 0.0, 10.0, 10.0))]);
         let b = named(&[
-            ("logo ", logo, Rect::new(100.0, 0.0, 10.0, 10.0)),     // same name (case/space-insensitive)
+            ("logo ", logo, Rect::new(100.0, 0.0, 10.0, 10.0)),      // same name (case/space-insensitive)
             ("FACECAM", cam_b, Rect::new(200.0, 0.0, 100.0, 100.0)), // same name, other source
         ]);
-        let FramePlan::Direct(items) = plan(Some(&a), &b, Canvas::Landscape, &TransitionSettings { easing: Easing::Linear, ..settings(TransitionKind::Move) }, 0.5) else {
+        let FramePlan::Direct(items) =
+            plan(Some(&a), &b, Canvas::Landscape, &TransitionSettings { easing: Easing::Linear, ..settings(TransitionKind::Move) }, 0.5)
+        else {
             panic!()
         };
         assert_eq!(items.len(), 2, "everything matched, nothing fades: {items:#?}");

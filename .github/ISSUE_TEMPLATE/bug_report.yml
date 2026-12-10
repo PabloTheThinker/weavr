@@ -1,0 +1,95 @@
+name: Bug report
+description: Something crashed, looks wrong, or doesn't work as described.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing Weavr! Reports from real hardware are the most useful thing right now.
+        Please search [existing issues](https://github.com/PabloTheThinker/weavr/issues) first, and remove stream keys or other secrets from logs before posting.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A short description of the bug, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start Weavr with `weavr`
+        2. Add a Screen source
+        3. Resize the window
+        4. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Weavr version or commit
+      description: Release tag, or the output of `git rev-parse --short HEAD`.
+      placeholder: v1.3 / c516d58
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and kernel
+      placeholder: Arch Linux (Omarchy 4.6), 6.18.2-arch1
+    validations:
+      required: true
+  - type: input
+    id: compositor
+    attributes:
+      label: Desktop / compositor and version
+      description: Wayland or X11? Run `hyprctl version`, `plasmashell --version`, `gnome-shell --version`, etc.
+      placeholder: Hyprland 0.57.2 (Wayland)
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU
+      placeholder: NVIDIA GeForce RTX 3060 / AMD RX 7800 XT / Intel Arc A770
+    validations:
+      required: true
+  - type: input
+    id: driver
+    attributes:
+      label: GPU driver and version
+      description: "NVIDIA: `nvidia-smi --query-gpu=driver_version --format=csv,noheader`. Mesa: `glxinfo -B | grep 'OpenGL version'` or `vulkaninfo --summary`."
+      placeholder: nvidia 620.73.04 (open kernel module) / Mesa 26.0.1
+    validations:
+      required: true
+  - type: dropdown
+    id: backend
+    attributes:
+      label: How was Weavr started?
+      multiple: true
+      options:
+        - Default (Wayland + Vulkan)
+        - "--safe-mode (XWayland)"
+        - "--backend gl"
+        - "--xwayland"
+        - Other (describe below)
+  - type: input
+    id: gstreamer
+    attributes:
+      label: GStreamer and PipeWire versions
+      description: "`gst-launch-1.0 --version` and `pipewire --version`"
+      placeholder: GStreamer 1.26.8, PipeWire 1.4.9
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Run `RUST_LOG=weavr=debug weavr 2> weavr.log` and reproduce the bug. For Wayland protocol errors add `WAYLAND_DEBUG=1`.
+        Settings › Advanced › Graphics also shows the GPU, backend and swapchain rebuild count.
+      render: shell
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, screen recordings, your sources and destinations, or anything that might help.

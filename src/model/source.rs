@@ -106,10 +106,7 @@ impl SourceKind {
         if let SourceKind::Browser(b) = self {
             return b.audio;
         }
-        matches!(
-            self,
-            SourceKind::AudioInput { .. } | SourceKind::DesktopAudio { .. } | SourceKind::MediaFile { .. }
-        )
+        matches!(self, SourceKind::AudioInput { .. } | SourceKind::DesktopAudio { .. } | SourceKind::MediaFile { .. })
     }
     /// Templates offered in the "Add source" menu.
     pub fn templates() -> Vec<SourceKind> {
@@ -118,12 +115,7 @@ impl SourceKind {
             SourceKind::Camera { device: None, width: None, height: None, fps: None },
             SourceKind::Image { path: String::new() },
             SourceKind::Color { color: Rgba([42, 69, 201, 255]), size: (1920, 1080) },
-            SourceKind::Text {
-                text: "Hello from Weavr".into(),
-                font: "sans-serif".into(),
-                size: 96.0,
-                color: Rgba::default(),
-            },
+            SourceKind::Text { text: "Hello from Weavr".into(), font: "sans-serif".into(), size: 96.0, color: Rgba::default() },
             SourceKind::MediaFile { path: String::new(), looping: true },
             SourceKind::Browser(crate::browser::BrowserSettings::default()),
             SourceKind::AudioInput { device: None },
@@ -160,7 +152,9 @@ mod tests {
     fn browser_source_toml_round_trip() {
         let mut b = BrowserSettings::with_url("https://streamelements.com/overlay/abc");
         b.css = "body { color: \"red\"; }\n".into();
-        let w = Wrap { sources: vec![SourceConfig::new("Alerts", SourceKind::Browser(b.clone())), SourceConfig::new("Mic", SourceKind::AudioInput { device: None })] };
+        let w = Wrap {
+            sources: vec![SourceConfig::new("Alerts", SourceKind::Browser(b.clone())), SourceConfig::new("Mic", SourceKind::AudioInput { device: None })],
+        };
         let text = toml::to_string(&w).unwrap();
         assert!(text.contains("kind = \"browser\""), "{text}");
         let back: Wrap = toml::from_str(&text).unwrap();

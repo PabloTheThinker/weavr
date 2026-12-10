@@ -25,9 +25,7 @@ pub fn build_plans(
                 continue;
             }
             let plan = match tr {
-                Some(t) if t.to == active.id => {
-                    transition::plan(project.scene(t.from), active, c, &t.settings[c.index()], t.progress(c, now_ms))
-                }
+                Some(t) if t.to == active.id => transition::plan(project.scene(t.from), active, c, &t.settings[c.index()], t.progress(c, now_ms)),
                 _ => transition::plan(None, active, c, &TransitionSettings::default(), 1.0),
             };
             plans.push((Slot::program(c), plan));

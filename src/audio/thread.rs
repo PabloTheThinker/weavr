@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 use parking_lot::{Mutex, RwLock};
 
 use super::drift::{DriftCorrector, DriftParams};
-use super::mixer::{MonitorMode, Mixer};
+use super::mixer::{Mixer, MonitorMode};
 use super::monitor::MonitorOut;
 use super::{BLOCK_FRAMES, CHANNELS, SAMPLE_RATE};
 use crate::capture::SharedSources;
@@ -18,13 +18,7 @@ use crate::engine::{MeterSnapshot, Snapshot};
 use crate::model::SourceId;
 use crate::output::SharedOutputs;
 
-pub fn audio_thread(
-    snapshot: Arc<RwLock<Snapshot>>,
-    sources: SharedSources,
-    outputs: SharedOutputs,
-    meters: Arc<Mutex<MeterSnapshot>>,
-    stop: Arc<AtomicBool>,
-) {
+pub fn audio_thread(snapshot: Arc<RwLock<Snapshot>>, sources: SharedSources, outputs: SharedOutputs, meters: Arc<Mutex<MeterSnapshot>>, stop: Arc<AtomicBool>) {
     let mut mixer = Mixer::new();
     let mut drift: HashMap<SourceId, DriftCorrector> = HashMap::new();
     let mut monitor: Option<MonitorOut> = None;

@@ -89,7 +89,12 @@ fn blend_sep(mode: BlendMode, cb: f32, cs: f32) -> f32 {
 
 /// Overlay(cb, cs) = HardLight(cs, cb) per the W3C compositing spec.
 fn hard_light(cb: f32, cs: f32) -> f32 {
-    if cs <= 0.5 { cb * 2.0 * cs } else { let s = 2.0 * cs - 1.0; cb + s - cb * s }
+    if cs <= 0.5 {
+        cb * 2.0 * cs
+    } else {
+        let s = 2.0 * cs - 1.0;
+        cb + s - cb * s
+    }
 }
 
 fn lum(c: [f32; 3]) -> f32 {

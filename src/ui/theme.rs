@@ -561,7 +561,13 @@ pub fn segmented<T: PartialEq + Copy>(ui: &mut egui::Ui, id_salt: &str, current:
         .iter()
         .map(|s| {
             let tw = ui.painter().layout_no_wrap(s.label.to_string(), tf.clone(), TEXT).size().x;
-            let gw = if s.glyph.is_empty() { 0.0 } else if s.label.is_empty() { 14.0 } else { 14.0 + 6.0 };
+            let gw = if s.glyph.is_empty() {
+                0.0
+            } else if s.label.is_empty() {
+                14.0
+            } else {
+                14.0 + 6.0
+            };
             tw + gw + 2.0 * pad
         })
         .collect();
@@ -604,7 +610,13 @@ pub fn segmented<T: PartialEq + Copy>(ui: &mut egui::Ui, id_salt: &str, current:
         }
         let col = if selected || sr.hovered() { TEXT } else { TEXT_DIM };
         let tw = p.layout_no_wrap(s.label.to_string(), tf.clone(), col);
-        let gw = if s.glyph.is_empty() { 0.0 } else if s.label.is_empty() { 14.0 } else { 14.0 + 6.0 };
+        let gw = if s.glyph.is_empty() {
+            0.0
+        } else if s.label.is_empty() {
+            14.0
+        } else {
+            14.0 + 6.0
+        };
         let mut cx = r.center().x - (tw.size().x + gw) * 0.5;
         if !s.glyph.is_empty() {
             p.text(egui::pos2(cx + 7.0, r.center().y), egui::Align2::CENTER_CENTER, s.glyph, font::icon(13.0), col);
@@ -629,7 +641,16 @@ pub fn segmented<T: PartialEq + Copy>(ui: &mut egui::Ui, id_salt: &str, current:
 /// focused) to type; Enter or clicking away commits, Esc cancels. Accent
 /// border and focus ring while editing.
 #[allow(clippy::too_many_arguments)]
-pub fn num_field(ui: &mut egui::Ui, value: &mut f32, prefix: &str, suffix: &str, speed: f64, range: std::ops::RangeInclusive<f32>, decimals: usize, width: f32) -> Response {
+pub fn num_field(
+    ui: &mut egui::Ui,
+    value: &mut f32,
+    prefix: &str,
+    suffix: &str,
+    speed: f64,
+    range: std::ops::RangeInclusive<f32>,
+    decimals: usize,
+    width: f32,
+) -> Response {
     let (rect, mut resp) = ui.allocate_exact_size(egui::vec2(width, size::CONTROL), Sense::click_and_drag());
     let edit_id = resp.id.with("edit");
     let mut buf: Option<String> = ui.ctx().data(|d| d.get_temp(edit_id));
@@ -675,7 +696,14 @@ pub fn num_field(ui: &mut egui::Ui, value: &mut f32, prefix: &str, suffix: &str,
     if let Some(mut text) = buf.take() {
         let mut child = ui.new_child(egui::UiBuilder::new().max_rect(text_rect).layout(egui::Layout::left_to_right(egui::Align::Center)));
         child.style_mut().visuals.extreme_bg_color = Color32::TRANSPARENT;
-        let te = child.add(egui::TextEdit::singleline(&mut text).id(edit_id).frame(egui::Frame::NONE).font(font::callout()).desired_width(text_rect.width()).margin(egui::Margin::ZERO));
+        let te = child.add(
+            egui::TextEdit::singleline(&mut text)
+                .id(edit_id)
+                .frame(egui::Frame::NONE)
+                .font(font::callout())
+                .desired_width(text_rect.width())
+                .margin(egui::Margin::ZERO),
+        );
         if just_started {
             te.request_focus();
             // Select the whole value so typing replaces it.
@@ -688,7 +716,8 @@ pub fn num_field(ui: &mut egui::Ui, value: &mut f32, prefix: &str, suffix: &str,
         if te.lost_focus() {
             let cancel = ui.input(|i| i.key_pressed(egui::Key::Escape));
             if !cancel {
-                let cleaned: String = text.trim().replace('−', "-").chars().filter(|c| c.is_ascii_digit() || matches!(c, '-' | '.' | ',')).collect::<String>().replace(',', ".");
+                let cleaned: String =
+                    text.trim().replace('−', "-").chars().filter(|c| c.is_ascii_digit() || matches!(c, '-' | '.' | ',')).collect::<String>().replace(',', ".");
                 if let Ok(v) = cleaned.parse::<f32>() {
                     let v = v.clamp(lo, hi);
                     if v != *value {
@@ -718,7 +747,21 @@ pub fn num_field(ui: &mut egui::Ui, value: &mut f32, prefix: &str, suffix: &str,
         }
     });
     let hovered = resp.hovered();
-    p.rect_stroke(rect, radius::SMALL, Stroke::new(1.0, if editing { ACCENT } else if hovered { RAIL } else { FIELD_BORDER }), egui::StrokeKind::Inside);
+    p.rect_stroke(
+        rect,
+        radius::SMALL,
+        Stroke::new(
+            1.0,
+            if editing {
+                ACCENT
+            } else if hovered {
+                RAIL
+            } else {
+                FIELD_BORDER
+            },
+        ),
+        egui::StrokeKind::Inside,
+    );
     if editing {
         p.rect_stroke(rect.expand(1.0), radius::SMALL + 1, Stroke::new(2.0, ACCENT.linear_multiply(0.55)), egui::StrokeKind::Outside);
     } else {
@@ -748,7 +791,13 @@ pub fn popup_button(ui: &mut egui::Ui, label: &str, framed: bool) -> Response {
         }
         let x0 = if framed { rect.left() + 10.0 } else { rect.left() };
         p.galley(egui::pos2(x0, rect.center().y - galley.size().y * 0.5), galley, TEXT);
-        p.text(egui::pos2(rect.right() - if framed { 12.0 } else { 6.0 }, rect.center().y + 1.0), egui::Align2::CENTER_CENTER, icon::CARET_DOWN, font::icon(font::ICON_SMALL - 2.0), TEXT_DIM);
+        p.text(
+            egui::pos2(rect.right() - if framed { 12.0 } else { 6.0 }, rect.center().y + 1.0),
+            egui::Align2::CENTER_CENTER,
+            icon::CARET_DOWN,
+            font::icon(font::ICON_SMALL - 2.0),
+            TEXT_DIM,
+        );
         focus_ring(ui, &resp, rect, radius::CONTROL);
     }
     resp.on_hover_cursor(egui::CursorIcon::PointingHand)

@@ -93,12 +93,24 @@ impl WeavrApp {
                         w
                     }
                     None if i < 9 => {
-                        p.text(rect.right_center() - egui::vec2(theme::sp::S, 0.0), egui::Align2::RIGHT_CENTER, format!("{}", i + 1), theme::font::caption(), theme::TEXT_FAINT);
+                        p.text(
+                            rect.right_center() - egui::vec2(theme::sp::S, 0.0),
+                            egui::Align2::RIGHT_CENTER,
+                            format!("{}", i + 1),
+                            theme::font::caption(),
+                            theme::TEXT_FAINT,
+                        );
                         8.0
                     }
                     None => 0.0,
                 };
-                let g = theme::truncated(ui, &scene.name, theme::font::body(), if active || staged { theme::TEXT } else { theme::TEXT_DIM }, rect.width() - 2.0 * theme::sp::S - tag_w - theme::sp::S);
+                let g = theme::truncated(
+                    ui,
+                    &scene.name,
+                    theme::font::body(),
+                    if active || staged { theme::TEXT } else { theme::TEXT_DIM },
+                    rect.width() - 2.0 * theme::sp::S - tag_w - theme::sp::S,
+                );
                 p.galley(egui::pos2(rect.left() + theme::sp::S, rect.center().y - g.size().y * 0.5), g, theme::TEXT);
                 let r = r.on_hover_text(if i < 9 { format!("Switch scene   Ctrl+{}", i + 1) } else { "Switch scene".into() });
                 if r.double_clicked() {
@@ -177,9 +189,16 @@ impl WeavrApp {
         // popover.
         let t = &self.project.transition;
         let label = if t.kind == crate::model::TransitionKind::Cut { "Cut".to_string() } else { format!("{} · {} ms", t.kind.label(), t.duration_ms) };
-        let foot = egui::Rect::from_min_max(egui::pos2(ui.max_rect().left() - 8.0, ui.max_rect().bottom() - 40.0), egui::pos2(ui.max_rect().right() + 8.0, ui.max_rect().bottom() + 8.0));
+        let foot = egui::Rect::from_min_max(
+            egui::pos2(ui.max_rect().left() - 8.0, ui.max_rect().bottom() - 40.0),
+            egui::pos2(ui.max_rect().right() + 8.0, ui.max_rect().bottom() + 8.0),
+        );
         ui.painter().hline(foot.x_range(), foot.top(), egui::Stroke::new(1.0, theme::BORDER));
-        let mut foot_ui = ui.new_child(egui::UiBuilder::new().max_rect(egui::Rect::from_min_max(foot.min + egui::vec2(16.0, 0.0), egui::pos2(foot.right() - 16.0, foot.bottom() - 8.0))).layout(egui::Layout::left_to_right(egui::Align::Center)));
+        let mut foot_ui = ui.new_child(
+            egui::UiBuilder::new()
+                .max_rect(egui::Rect::from_min_max(foot.min + egui::vec2(16.0, 0.0), egui::pos2(foot.right() - 16.0, foot.bottom() - 8.0)))
+                .layout(egui::Layout::left_to_right(egui::Align::Center)),
+        );
         foot_ui.label(RichText::new(icon::FILM_SLATE).size(theme::font::ICON_DENSE).color(theme::TEXT_DIM));
         foot_ui.label(RichText::new("Transition").font(theme::font::callout()).color(theme::TEXT_DIM));
         let chip = foot_ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| theme::popup_button(ui, &label, false)).inner;

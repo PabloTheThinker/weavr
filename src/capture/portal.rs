@@ -34,20 +34,10 @@ pub async fn open_screencast(restore_token: Option<String>, show_cursor: bool) -
         )
         .await
         .context("selecting screencast sources")?;
-    let streams = proxy
-        .start(&session, None, Default::default())
-        .await
-        .context("starting screencast")?
-        .response()
-        .context("screencast was cancelled in the picker")?;
+    let streams =
+        proxy.start(&session, None, Default::default()).await.context("starting screencast")?.response().context("screencast was cancelled in the picker")?;
     let stream = streams.streams().first().cloned().context("portal returned no stream")?;
     let token = streams.restore_token().map(|s| s.to_string());
     let fd = proxy.open_pipe_wire_remote(&session, Default::default()).await.context("opening PipeWire remote")?;
-    Ok(PortalStream {
-        node_id: stream.pipe_wire_node_id(),
-        fd,
-        size: stream.size(),
-        restore_token: token,
-        keepalive: Box::new((proxy, session)),
-    })
+    Ok(PortalStream { node_id: stream.pipe_wire_node_id(), fd, size: stream.size(), restore_token: token, keepalive: Box::new((proxy, session)) })
 }

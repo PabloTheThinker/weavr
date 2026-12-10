@@ -71,7 +71,11 @@ impl Backoff {
 
     /// "3/20" or "3" when unlimited.
     pub fn progress(&self) -> String {
-        if self.max_retries == 0 { self.attempt.to_string() } else { format!("{}/{}", self.attempt, self.max_retries) }
+        if self.max_retries == 0 {
+            self.attempt.to_string()
+        } else {
+            format!("{}/{}", self.attempt, self.max_retries)
+        }
     }
 }
 

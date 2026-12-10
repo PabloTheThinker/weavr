@@ -28,12 +28,7 @@ impl Rect {
         px >= self.x && px <= self.right() && py >= self.y && py <= self.bottom()
     }
     pub fn lerp(&self, other: &Rect, t: f32) -> Rect {
-        Rect {
-            x: lerp(self.x, other.x, t),
-            y: lerp(self.y, other.y, t),
-            w: lerp(self.w, other.w, t),
-            h: lerp(self.h, other.h, t),
-        }
+        Rect { x: lerp(self.x, other.x, t), y: lerp(self.y, other.y, t), w: lerp(self.w, other.w, t), h: lerp(self.h, other.h, t) }
     }
     /// Intersection, or None when they do not overlap.
     pub fn intersect(&self, o: &Rect) -> Option<Rect> {
@@ -118,11 +113,7 @@ impl Transform {
         Self { rect: Rect::new(0.0, 0.0, cw, ch), fit: FitMode::Fit, rotation: 0.0 }
     }
     pub fn lerp(&self, o: &Transform, t: f32) -> Transform {
-        Transform {
-            rect: self.rect.lerp(&o.rect, t),
-            fit: if t < 0.5 { self.fit } else { o.fit },
-            rotation: lerp(self.rotation, o.rotation, t),
-        }
+        Transform { rect: self.rect.lerp(&o.rect, t), fit: if t < 0.5 { self.fit } else { o.fit }, rotation: lerp(self.rotation, o.rotation, t) }
     }
     /// Canvas point -> the rect's unrotated frame (same origin as the canvas).
     pub fn to_local(&self, px: f32, py: f32) -> (f32, f32) {
@@ -198,7 +189,11 @@ pub fn rotation_from_drag(center: (f32, f32), start_pointer: (f32, f32), pointer
     let a0 = (start_pointer.1 - center.1).atan2(start_pointer.0 - center.0);
     let a1 = (pointer.1 - center.1).atan2(pointer.0 - center.0);
     let a = normalize_deg(start_rotation + (a1 - a0).to_degrees());
-    if snap { snap_angle(a, 15.0) } else { a }
+    if snap {
+        snap_angle(a, 15.0)
+    } else {
+        a
+    }
 }
 
 /// Result of placing a source inside a box: where to draw on the canvas and
@@ -263,14 +258,14 @@ impl ViewMapping {
         let scale = (avail.w / canvas_w).min(avail.h / canvas_h).max(0.0);
         let w = canvas_w * scale;
         let h = canvas_h * scale;
-        Self {
-            screen: Rect::new(avail.x + (avail.w - w) * 0.5, avail.y + (avail.h - h) * 0.5, w, h),
-            canvas_w,
-            canvas_h,
-        }
+        Self { screen: Rect::new(avail.x + (avail.w - w) * 0.5, avail.y + (avail.h - h) * 0.5, w, h), canvas_w, canvas_h }
     }
     pub fn scale(&self) -> f32 {
-        if self.canvas_w > 0.0 { self.screen.w / self.canvas_w } else { 1.0 }
+        if self.canvas_w > 0.0 {
+            self.screen.w / self.canvas_w
+        } else {
+            1.0
+        }
     }
     pub fn to_screen(&self, x: f32, y: f32) -> (f32, f32) {
         let s = self.scale();
@@ -304,16 +299,8 @@ pub enum Handle {
 }
 
 impl Handle {
-    pub const CORNERS_AND_EDGES: [Handle; 8] = [
-        Handle::TopLeft,
-        Handle::Top,
-        Handle::TopRight,
-        Handle::Right,
-        Handle::BottomRight,
-        Handle::Bottom,
-        Handle::BottomLeft,
-        Handle::Left,
-    ];
+    pub const CORNERS_AND_EDGES: [Handle; 8] =
+        [Handle::TopLeft, Handle::Top, Handle::TopRight, Handle::Right, Handle::BottomRight, Handle::Bottom, Handle::BottomLeft, Handle::Left];
     /// Handle position on a rect.
     pub fn anchor(&self, r: &Rect) -> (f32, f32) {
         let (cx, cy) = r.center();
@@ -414,10 +401,18 @@ pub fn drag_handle(start: &Rect, handle: Handle, dx: f32, dy: f32, keep_aspect: 
     let moves_left = matches!(handle, Handle::TopLeft | Handle::Left | Handle::BottomLeft);
     let moves_top = matches!(handle, Handle::TopLeft | Handle::Top | Handle::TopRight);
     if x1 - x0 < min_size {
-        if moves_left { x0 = x1 - min_size } else { x1 = x0 + min_size }
+        if moves_left {
+            x0 = x1 - min_size
+        } else {
+            x1 = x0 + min_size
+        }
     }
     if y1 - y0 < min_size {
-        if moves_top { y0 = y1 - min_size } else { y1 = y0 + min_size }
+        if moves_top {
+            y0 = y1 - min_size
+        } else {
+            y1 = y0 + min_size
+        }
     }
     let mut r = Rect::new(x0, y0, x1 - x0, y1 - y0);
     if keep_aspect && handle.is_corner() && start.h > 0.0 && start.w > 0.0 {

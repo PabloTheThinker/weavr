@@ -3,12 +3,12 @@
 //! when no adapter is available.
 
 use eframe::egui_wgpu::wgpu;
+use uuid::Uuid;
 use weavr::capture::frames::VideoFrame;
 use weavr::model::layout::{Crop, FitMode, Rect, Transform};
 use weavr::model::transition::{DrawItem, FramePlan};
 use weavr::model::Canvas;
 use weavr::render::{Compositor, ReadFrame};
-use uuid::Uuid;
 
 fn device() -> Option<(wgpu::Device, wgpu::Queue, String)> {
     let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle_from_env());

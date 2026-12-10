@@ -1,0 +1,3 @@
+# Weavr keeps long, flat lines; this matches the existing code with the fewest changes.
+max_width = 160
+use_small_heuristics = "Max"

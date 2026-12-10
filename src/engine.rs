@@ -70,13 +70,7 @@ pub struct Engine {
 }
 
 impl Engine {
-    pub fn new(
-        render_state: &egui_wgpu::RenderState,
-        ctx: egui::Context,
-        rt: tokio::runtime::Handle,
-        project: &Project,
-        settings: &Settings,
-    ) -> Self {
+    pub fn new(render_state: &egui_wgpu::RenderState, ctx: egui::Context, rt: tokio::runtime::Handle, project: &Project, settings: &Settings) -> Self {
         let snapshot = Arc::new(RwLock::new(Snapshot {
             project: Arc::new(project.clone()),
             settings: Arc::new(settings.clone()),

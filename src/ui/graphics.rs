@@ -31,7 +31,13 @@ impl WeavrApp {
             ui.label(RichText::new("Display").color(theme::TEXT_DIM));
             let disp = match &plan {
                 Some(p) if p.use_xwayland => "XWayland".to_string(),
-                _ if launch.platform.wayland => if launch.platform.hyprland { "Wayland (Hyprland)".to_string() } else { "Wayland".to_string() },
+                _ if launch.platform.wayland => {
+                    if launch.platform.hyprland {
+                        "Wayland (Hyprland)".to_string()
+                    } else {
+                        "Wayland".to_string()
+                    }
+                }
                 _ => "X11".to_string(),
             };
             ui.label(disp);
@@ -125,9 +131,7 @@ impl WeavrApp {
         });
         ui.add_space(theme::sp::S);
         ui.label(
-            RichText::new("Command line: weavr --safe-mode · weavr --backend gl · WEAVR_BACKEND=gl weavr")
-                .size(theme::font::CAPTION)
-                .color(theme::TEXT_FAINT),
+            RichText::new("Command line: weavr --safe-mode · weavr --backend gl · WEAVR_BACKEND=gl weavr").size(theme::font::CAPTION).color(theme::TEXT_FAINT),
         );
     }
 

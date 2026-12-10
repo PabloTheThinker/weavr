@@ -187,10 +187,7 @@ impl WeavrApp {
         theme::apply(&cc.egui_ctx);
         theme::install_fonts(&cc.egui_ctx);
         let logo = load_logo(&cc.egui_ctx);
-        let render_state = cc
-            .wgpu_render_state
-            .as_ref()
-            .ok_or_else(|| anyhow::anyhow!("Weavr needs the wgpu (Vulkan) renderer"))?;
+        let render_state = cc.wgpu_render_state.as_ref().ok_or_else(|| anyhow::anyhow!("Weavr needs the wgpu (Vulkan) renderer"))?;
         let info = render_state.adapter.get_info();
         tracing::info!("GPU: {} ({:?}, driver {} {})", info.name, info.backend, info.driver, info.driver_info);
         let gpu_report = crate::gpu_guard::AdapterReport::new(&info.name, info.vendor, &format!("{:?}", info.backend), &info.driver, &info.driver_info);
@@ -363,13 +360,7 @@ impl WeavrApp {
             scenes: self.project.scenes.iter().map(|s| s.name.clone()).collect(),
             active_scene: self.project.active().map(|s| s.name.clone()),
             recording: self.engine.outputs.is_recording(),
-            streaming: self
-                .settings
-                .destinations
-                .iter()
-                .filter(|d| self.engine.outputs.is_streaming(d.id))
-                .map(|d| d.name.clone())
-                .collect(),
+            streaming: self.settings.destinations.iter().filter(|d| self.engine.outputs.is_streaming(d.id)).map(|d| d.name.clone()).collect(),
             audio: self
                 .project
                 .audio
@@ -395,7 +386,10 @@ impl WeavrApp {
         let res: Result<(), String> = match req {
             Request::GetState => Ok(()),
             Request::SwitchScene { scene } => {
-                let id = Uuid::parse_str(&scene).ok().filter(|id| self.project.scene(*id).is_some()).or_else(|| self.project.find_scene_by_name(&scene).map(|s| s.id));
+                let id = Uuid::parse_str(&scene)
+                    .ok()
+                    .filter(|id| self.project.scene(*id).is_some())
+                    .or_else(|| self.project.find_scene_by_name(&scene).map(|s| s.id));
                 match id {
                     Some(id) => {
                         self.switch_scene(id);
@@ -408,7 +402,11 @@ impl WeavrApp {
                 if !self.engine.outputs.is_recording() {
                     self.toggle_record();
                 }
-                if self.engine.outputs.is_recording() { Ok(()) } else { Err("recording did not start".into()) }
+                if self.engine.outputs.is_recording() {
+                    Ok(())
+                } else {
+                    Err("recording did not start".into())
+                }
             }
             Request::StopRecording => {
                 if self.engine.outputs.is_recording() {
@@ -422,7 +420,11 @@ impl WeavrApp {
             }
             Request::StartStream { destination: None } => {
                 self.go_live();
-                if self.engine.outputs.any_streaming() { Ok(()) } else { Err("no destination started".into()) }
+                if self.engine.outputs.any_streaming() {
+                    Ok(())
+                } else {
+                    Err("no destination started".into())
+                }
             }
             Request::StartStream { destination: Some(d) } => match self.find_destination(&d) {
                 Some(id) => self.start_destination(id),
@@ -560,7 +562,8 @@ impl WeavrApp {
         let full = ui.available_rect_before_wrap();
         let split = left_split(full.height(), self.settings.ui.scenes_fraction);
         let layers_rect = egui::Rect::from_min_max(full.min, egui::pos2(full.right(), full.top() + split.layers));
-        let handle_rect = egui::Rect::from_min_max(egui::pos2(full.left(), layers_rect.bottom()), egui::pos2(full.right(), layers_rect.bottom() + SPLIT_HANDLE));
+        let handle_rect =
+            egui::Rect::from_min_max(egui::pos2(full.left(), layers_rect.bottom()), egui::pos2(full.right(), layers_rect.bottom() + SPLIT_HANDLE));
         let scenes_rect = egui::Rect::from_min_max(egui::pos2(full.left(), handle_rect.bottom()), full.max);
 
         ui.scope_builder(egui::UiBuilder::new().max_rect(layers_rect), |ui| {
@@ -635,45 +638,30 @@ impl eframe::App for WeavrApp {
             .frame(egui::Frame::new().fill(theme::PANEL).inner_margin(egui::Margin::symmetric(12, 0)))
             .show(ui, |ui| self.topbar_ui(ui));
         let side = egui::Frame::new().fill(theme::PANEL).inner_margin(theme::panel_margin());
-        egui::Panel::left("left")
-            .resizable(true)
-            .default_size(232.0)
-            .size_range(200.0..=380.0)
-            .frame(side)
-            .show(ui, |ui| self.left_column_ui(ui));
-        egui::Panel::right("inspector")
-            .resizable(true)
-            .default_size(296.0)
-            .size_range(272.0..=480.0)
-            .frame(side)
-            .show(ui, |ui| self.inspector_ui(ui));
+        egui::Panel::left("left").resizable(true).default_size(232.0).size_range(200.0..=380.0).frame(side).show(ui, |ui| self.left_column_ui(ui));
+        egui::Panel::right("inspector").resizable(true).default_size(296.0).size_range(272.0..=480.0).frame(side).show(ui, |ui| self.inspector_ui(ui));
         // The mixer's height is ours (settings.ui.mixer_height) rather than
         // egui's remembered panel size, which could latch onto the tiny size
         // of the very first frame; a grab strip on its top edge resizes it.
         let mixer_h = clamp_mixer_height(self.settings.ui.mixer_height, ui.available_rect_before_wrap().height());
-        egui::Panel::bottom("mixer")
-            .exact_size(mixer_h)
-            .frame(egui::Frame::new().fill(theme::PANEL).inner_margin(theme::panel_margin()))
-            .show(ui, |ui| {
-                let top = ui.max_rect().top() - 8.0;
-                let grab = egui::Rect::from_min_max(egui::pos2(ui.max_rect().left() - 8.0, top - 3.0), egui::pos2(ui.max_rect().right() + 8.0, top + 4.0));
-                let r = ui.interact(grab, egui::Id::unique("mixer-grab"), egui::Sense::drag()).on_hover_cursor(egui::CursorIcon::ResizeVertical);
-                if r.hovered() || r.dragged() {
-                    ui.painter().hline(grab.x_range(), top, egui::Stroke::new(2.0, theme::ACCENT));
-                }
-                if r.dragged() {
-                    self.settings.ui.mixer_height = clamp_mixer_height(mixer_h - r.drag_delta().y, f32::INFINITY);
-                    self.touch();
-                }
-                if r.double_clicked() {
-                    self.settings.ui.mixer_height = crate::config::DEFAULT_MIXER_HEIGHT;
-                    self.touch();
-                }
-                self.mixer_ui(ui)
-            });
-        egui::CentralPanel::default()
-            .frame(egui::Frame::new().fill(theme::BG).inner_margin(egui::Margin::symmetric(16, 8)))
-            .show(ui, |ui| self.preview_ui(ui));
+        egui::Panel::bottom("mixer").exact_size(mixer_h).frame(egui::Frame::new().fill(theme::PANEL).inner_margin(theme::panel_margin())).show(ui, |ui| {
+            let top = ui.max_rect().top() - 8.0;
+            let grab = egui::Rect::from_min_max(egui::pos2(ui.max_rect().left() - 8.0, top - 3.0), egui::pos2(ui.max_rect().right() + 8.0, top + 4.0));
+            let r = ui.interact(grab, egui::Id::unique("mixer-grab"), egui::Sense::drag()).on_hover_cursor(egui::CursorIcon::ResizeVertical);
+            if r.hovered() || r.dragged() {
+                ui.painter().hline(grab.x_range(), top, egui::Stroke::new(2.0, theme::ACCENT));
+            }
+            if r.dragged() {
+                self.settings.ui.mixer_height = clamp_mixer_height(mixer_h - r.drag_delta().y, f32::INFINITY);
+                self.touch();
+            }
+            if r.double_clicked() {
+                self.settings.ui.mixer_height = crate::config::DEFAULT_MIXER_HEIGHT;
+                self.touch();
+            }
+            self.mixer_ui(ui)
+        });
+        egui::CentralPanel::default().frame(egui::Frame::new().fill(theme::BG).inner_margin(egui::Margin::symmetric(16, 8))).show(ui, |ui| self.preview_ui(ui));
         self.handle_dropped_files(&ctx);
         self.drop_hint_ui(&ctx);
 

@@ -120,7 +120,11 @@ pub fn apply(p: &mut Project, t: SceneTemplate, short_side: u32) -> SceneId {
                 p,
                 "Just Chatting",
                 short_side,
-                vec![place(bg, "Background", full, full), c, Place { fit: FitMode::Fit, ..place(title, "Title", (0.08, 0.83, 0.84, 0.1), (0.05, 0.72, 0.9, 0.08)) }],
+                vec![
+                    place(bg, "Background", full, full),
+                    c,
+                    Place { fit: FitMode::Fit, ..place(title, "Title", (0.08, 0.83, 0.84, 0.1), (0.05, 0.72, 0.9, 0.08)) },
+                ],
             );
             starting_and_brb(p, bg, short_side);
             main
@@ -129,12 +133,7 @@ pub fn apply(p: &mut Project, t: SceneTemplate, short_side: u32) -> SceneId {
             let scr = screen(p);
             let mut c = place(cam, "Camera", (0.74, 0.70, 0.235, 0.265), (0.0, 0.5, 1.0, 0.5));
             c.radius = 20.0;
-            let main = add_scene(
-                p,
-                "Gameplay",
-                short_side,
-                vec![place(bg, "Background", full, full), place(scr, "Gameplay", full, (0.0, 0.0, 1.0, 0.5)), c],
-            );
+            let main = add_scene(p, "Gameplay", short_side, vec![place(bg, "Background", full, full), place(scr, "Gameplay", full, (0.0, 0.0, 1.0, 0.5)), c]);
             let mut big = place(cam, "Camera", (0.08, 0.08, 0.84, 0.84), (0.05, 0.2, 0.9, 0.6));
             big.radius = 28.0;
             add_scene(p, "Just Chatting", short_side, vec![place(bg, "Background", full, full), big]);

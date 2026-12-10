@@ -49,13 +49,7 @@ pub fn attach_audio_sink(sink: &gst_app::AppSink, ring: SharedRing) {
                 if let Some(buf) = sample.buffer() {
                     if let Ok(map) = buf.map_readable() {
                         // Buffers are not guaranteed 4-byte aligned; decode bytewise.
-                        let samples: Vec<f32> = map
-                            .as_slice()
-                            .as_chunks::<4>()
-                            .0
-                            .iter()
-                            .map(|b| f32::from_le_bytes(*b))
-                            .collect();
+                        let samples: Vec<f32> = map.as_slice().as_chunks::<4>().0.iter().map(|b| f32::from_le_bytes(*b)).collect();
                         ring.lock().push(&samples);
                     }
                 }
@@ -66,10 +60,7 @@ pub fn attach_audio_sink(sink: &gst_app::AppSink, ring: SharedRing) {
 }
 
 pub fn appsink_by_name(pipeline: &gst::Pipeline, name: &str) -> anyhow::Result<gst_app::AppSink> {
-    pipeline
-        .by_name(name)
-        .and_then(|e| e.downcast::<gst_app::AppSink>().ok())
-        .ok_or_else(|| anyhow::anyhow!("pipeline has no appsink '{name}'"))
+    pipeline.by_name(name).and_then(|e| e.downcast::<gst_app::AppSink>().ok()).ok_or_else(|| anyhow::anyhow!("pipeline has no appsink '{name}'"))
 }
 
 pub fn launch(desc: &str) -> anyhow::Result<gst::Pipeline> {

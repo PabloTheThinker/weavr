@@ -62,9 +62,7 @@ pub fn devices_in(sys_v4l: &Path, dev: &Path) -> Vec<LoopbackDevice> {
             // The loopback driver links "device/driver" or exposes its
             // module as .../device/driver/module -> v4l2loopback; virtual
             // devices also live under /sys/devices/virtual.
-            let is_loop = std::fs::read_link(node.join("device").join("driver").join("module"))
-                .map(|p| p.ends_with("v4l2loopback"))
-                .unwrap_or(false)
+            let is_loop = std::fs::read_link(node.join("device").join("driver").join("module")).map(|p| p.ends_with("v4l2loopback")).unwrap_or(false)
                 || std::fs::canonicalize(&node).map(|p| p.to_string_lossy().contains("/virtual/")).unwrap_or(false);
             if !is_loop {
                 return None;

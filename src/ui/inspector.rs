@@ -40,7 +40,17 @@ pub fn source_summary(kind: &crate::model::SourceKind, status: &str) -> String {
     let file = |p: &str| std::path::Path::new(p).file_name().map(|f| f.to_string_lossy().to_string());
     let picked = match kind {
         K::Image { path } | K::MediaFile { path, .. } => file(path),
-        K::Browser(b) => Some(b.url.trim_start_matches("https://").trim_start_matches("http://").trim_start_matches("file://").split('/').next_back().unwrap_or_default().to_string()).filter(|s| !s.is_empty()),
+        K::Browser(b) => Some(
+            b.url
+                .trim_start_matches("https://")
+                .trim_start_matches("http://")
+                .trim_start_matches("file://")
+                .split('/')
+                .next_back()
+                .unwrap_or_default()
+                .to_string(),
+        )
+        .filter(|s| !s.is_empty()),
         _ => None,
     };
     if status.starts_with("Error") {
@@ -81,7 +91,11 @@ impl WeavrApp {
                         ui.label(RichText::new(icon::CURSOR_CLICK).size(theme::font::ICON_HERO).color(theme::TEXT_FAINT));
                         ui.add_space(theme::sp::S);
                         ui.label(RichText::new("Select a layer to edit it").color(theme::TEXT_DIM));
-                        ui.label(RichText::new("Click it on the canvas or in Layers.\nAlt-click cycles through stacked layers.").size(theme::font::CAPTION).color(theme::TEXT_FAINT));
+                        ui.label(
+                            RichText::new("Click it on the canvas or in Layers.\nAlt-click cycles through stacked layers.")
+                                .size(theme::font::CAPTION)
+                                .color(theme::TEXT_FAINT),
+                        );
                     });
                 }
             });
@@ -127,7 +141,9 @@ impl WeavrApp {
                             self.engine.outputs.stop_stream(d.id);
                         }
                     }
-                    if matches!(state, Some(StreamState::Reconnecting { .. })) && theme::icon_button(ui, icon::ARROW_CLOCKWISE, false).on_hover_text("Retry now").clicked() {
+                    if matches!(state, Some(StreamState::Reconnecting { .. }))
+                        && theme::icon_button(ui, icon::ARROW_CLOCKWISE, false).on_hover_text("Retry now").clicked()
+                    {
                         self.engine.outputs.retry_now(d.id);
                     }
                 });
@@ -400,7 +416,11 @@ impl WeavrApp {
 
         ui.add_space(theme::sp::S);
         ui.horizontal(|ui| {
-            if ui.add(egui::Button::new(RichText::new(format!("{}  Delete layer", icon::TRASH)).color(theme::LIVE)).frame(false)).on_hover_text("Delete").clicked() {
+            if ui
+                .add(egui::Button::new(RichText::new(format!("{}  Delete layer", icon::TRASH)).color(theme::LIVE)).frame(false))
+                .on_hover_text("Delete")
+                .clicked()
+            {
                 self.delete_selected_layer();
             }
         });

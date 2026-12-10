@@ -169,7 +169,12 @@ fn blend_modes() {
     // Two blend layers in a row plus a normal layer on top.
     let f = read(
         &mut r.comp,
-        FramePlan::Direct(vec![full(r.gray), with(r.red, BlendMode::Multiply), with(r.white, BlendMode::Difference), item(r.blue, Rect::new(150.0, 0.0, 50.0, 100.0))]),
+        FramePlan::Direct(vec![
+            full(r.gray),
+            with(r.red, BlendMode::Multiply),
+            with(r.white, BlendMode::Difference),
+            item(r.blue, Rect::new(150.0, 0.0, 50.0, 100.0)),
+        ]),
     );
     assert!(near(px(&f, 50, 50), [127, 255, 255], 3), "multiply then difference: {:?}", px(&f, 50, 50));
     assert!(near(px(&f, 175, 50), [0, 0, 255], 2), "normal on top: {:?}", px(&f, 175, 50));

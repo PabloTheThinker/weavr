@@ -152,13 +152,7 @@ impl Biquad {
         let alpha = w0.sin() / (2.0 * q.max(0.1));
         let cw = w0.cos();
         let a0 = 1.0 + alpha / a;
-        Self {
-            b0: (1.0 + alpha * a) / a0,
-            b1: -2.0 * cw / a0,
-            b2: (1.0 - alpha * a) / a0,
-            a1: -2.0 * cw / a0,
-            a2: (1.0 - alpha / a) / a0,
-        }
+        Self { b0: (1.0 + alpha * a) / a0, b1: -2.0 * cw / a0, b2: (1.0 - alpha * a) / a0, a1: -2.0 * cw / a0, a2: (1.0 - alpha / a) / a0 }
     }
 }
 
@@ -188,11 +182,8 @@ pub struct Eq3 {
 impl Eq3 {
     pub fn process(&mut self, buf: &mut [f32], sr: f32, s: &EqSettings) {
         if self.cfg != Some((*s, sr)) {
-            self.coeffs = [
-                Biquad::shelf(true, s.low_hz, s.low_db, sr),
-                Biquad::peak(s.mid_hz, s.mid_db, s.mid_q, sr),
-                Biquad::shelf(false, s.high_hz, s.high_db, sr),
-            ];
+            self.coeffs =
+                [Biquad::shelf(true, s.low_hz, s.low_db, sr), Biquad::peak(s.mid_hz, s.mid_db, s.mid_q, sr), Biquad::shelf(false, s.high_hz, s.high_db, sr)];
             self.cfg = Some((*s, sr));
         }
         for frame in buf.chunks_mut(2) {
@@ -425,7 +416,7 @@ mod tests {
         let s = LimiterSettings { ceiling_db: -1.0, release_ms: 50.0, lookahead_ms: 5.0 };
         let mut l = Limiter::new();
         let mut b = sine(2.0, 440.0, 48000); // +6 dBFS
-        // a sudden transient too
+                                             // a sudden transient too
         b[20000] = 8.0;
         b[20001] = -8.0;
         for chunk in b.chunks_mut(960) {

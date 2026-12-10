@@ -53,11 +53,8 @@ impl WeavrApp {
         let committed = b.url.clone();
         let mut buf = self.browser_ui.url_edit.get(&source_id).cloned().unwrap_or_else(|| committed.clone());
         ui.label(RichText::new("URL or local file").size(theme::font::CAPTION).color(theme::TEXT_DIM));
-        let r = ui.add(
-            egui::TextEdit::singleline(&mut buf)
-                .desired_width(f32::INFINITY)
-                .hint_text("https://streamelements.com/overlay/…  or  ~/overlays/chat.html"),
-        );
+        let r = ui
+            .add(egui::TextEdit::singleline(&mut buf).desired_width(f32::INFINITY).hint_text("https://streamelements.com/overlay/…  or  ~/overlays/chat.html"));
         if r.changed() {
             self.browser_ui.url_edit.insert(source_id, buf.clone());
         }
@@ -248,11 +245,7 @@ impl WeavrApp {
                     if ui.button("⟳ Reload").clicked() {
                         h.reload();
                     }
-                    let hint = if self.browser_ui.focused {
-                        "Typing goes to the page · click outside the page to stop"
-                    } else {
-                        "Click the page to interact"
-                    };
+                    let hint = if self.browser_ui.focused { "Typing goes to the page · click outside the page to stop" } else { "Click the page to interact" };
                     ui.label(RichText::new(hint).size(theme::font::CAPTION).color(theme::TEXT_DIM));
                 });
                 let avail = ui.available_size();

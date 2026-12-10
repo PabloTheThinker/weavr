@@ -149,12 +149,8 @@ impl BrowserHandle {
         if let Resolved::File { path, .. } = &resolved {
             tracing::debug!("browser '{label}': local file {}", path.display());
         }
-        let sinks = PageSinks {
-            slot: slot.clone(),
-            audio: if s.audio { ring.map(PadMixer::new) } else { None },
-            status: status.clone(),
-            opaque: !s.transparent,
-        };
+        let sinks =
+            PageSinks { slot: slot.clone(), audio: if s.audio { ring.map(PadMixer::new) } else { None }, status: status.clone(), opaque: !s.transparent };
         let page: Box<dyn PageEngine> = match engine {
             Engine::Wpe => Box::new(WpePage::new(label, &url, &s, sinks)),
         };

@@ -20,8 +20,7 @@ pub use settings::{BrowserBackend, BrowserSettings};
 use crate::model::{Project, SourceId};
 
 /// Shown to the user when no engine is available.
-pub const WPE_INSTALL_HINT: &str =
-    "No web engine found. Install WPE WebKit for GStreamer:  sudo pacman -S --needed gst-plugin-wpe  (then restart Weavr)";
+pub const WPE_INSTALL_HINT: &str = "No web engine found. Install WPE WebKit for GStreamer:  sudo pacman -S --needed gst-plugin-wpe  (then restart Weavr)";
 
 /// The engine a source will actually run on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -61,10 +60,7 @@ pub fn choose_engine(pref: BrowserBackend, avail: Availability) -> Result<Engine
 /// Is the source on screen right now: a visible layer of the active scene
 /// that is enabled on at least one canvas.
 pub fn source_shown(project: &Project, id: SourceId) -> bool {
-    project
-        .active()
-        .map(|s| s.layers.iter().any(|l| l.source == id && l.visible && l.on_canvas.iter().any(|on| *on)))
-        .unwrap_or(false)
+    project.active().map(|s| s.layers.iter().any(|l| l.source == id && l.visible && l.on_canvas.iter().any(|on| *on))).unwrap_or(false)
 }
 
 #[cfg(test)]

@@ -209,7 +209,11 @@ impl Combo {
         if self.shift {
             mods.push("SHIFT");
         }
-        let quoted = if action.chars().all(|c| c.is_ascii_alphanumeric() || "_:-".contains(c)) { action.to_string() } else { format!("'{}'", action.replace('\'', "'\\''")) };
+        let quoted = if action.chars().all(|c| c.is_ascii_alphanumeric() || "_:-".contains(c)) {
+            action.to_string()
+        } else {
+            format!("'{}'", action.replace('\'', "'\\''"))
+        };
         format!("bind = {}, {}, exec, {exe} --action {quoted}", mods.join(" "), keysym(self.key))
     }
 }
@@ -358,7 +362,10 @@ mod tests {
         assert_eq!(f.hyprland_bind("weavr", "toggle_recording"), "bind = SUPER ALT, F9, exec, weavr --action toggle_recording");
         let d = Combo::parse("Super+1").unwrap();
         assert_eq!(d.hyprland_bind("weavr", "scene:1"), "bind = SUPER, 1, exec, weavr --action scene:1");
-        assert_eq!(Combo::parse("F10").unwrap().hyprland_bind("/usr/bin/weavr", "mute:Desk Mic"), "bind = , F10, exec, /usr/bin/weavr --action 'mute:Desk Mic'");
+        assert_eq!(
+            Combo::parse("F10").unwrap().hyprland_bind("/usr/bin/weavr", "mute:Desk Mic"),
+            "bind = , F10, exec, /usr/bin/weavr --action 'mute:Desk Mic'"
+        );
         assert!(Combo::parse("Ctrl+").is_none());
         assert!(Combo::parse("Ctrl+A+B").is_none());
         assert!(Combo::parse("Hyper+Q").is_none());
@@ -366,10 +373,7 @@ mod tests {
 
     #[test]
     fn hyprland_config_lists_valid_bindings() {
-        let b = vec![
-            Binding { action: "save_clip".into(), keys: "F8".into() },
-            Binding { action: "nope".into(), keys: "F7".into() },
-        ];
+        let b = vec![Binding { action: "save_clip".into(), keys: "F8".into() }, Binding { action: "nope".into(), keys: "F7".into() }];
         let cfg = hyprland_config(&b, "weavr");
         assert!(cfg.contains("bind = , F8, exec, weavr --action save_clip"));
         assert!(cfg.contains("# skipped"));

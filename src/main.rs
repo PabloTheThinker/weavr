@@ -78,12 +78,8 @@ fn main() -> anyhow::Result<()> {
     gstreamer::init().context("initializing GStreamer")?;
     tracing::info!("GStreamer {}", gstreamer::version_string());
 
-    let runtime = tokio::runtime::Builder::new_multi_thread()
-        .worker_threads(2)
-        .enable_all()
-        .thread_name("weavr-rt")
-        .build()
-        .context("starting tokio runtime")?;
+    let runtime =
+        tokio::runtime::Builder::new_multi_thread().worker_threads(2).enable_all().thread_name("weavr-rt").build().context("starting tokio runtime")?;
     let handle = runtime.handle().clone();
 
     let options = eframe::NativeOptions {
@@ -91,6 +87,7 @@ fn main() -> anyhow::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_title("Weavr")
             .with_app_id("weavr")
+            .with_icon(eframe::icon_data::from_png_bytes(include_bytes!("../assets/brand/icons/weavr-256.png")).unwrap_or_default())
             .with_inner_size([1600.0, 940.0])
             .with_min_inner_size([1100.0, 680.0]),
         // One window, one swapchain, one present mode (AutoVsync) and format

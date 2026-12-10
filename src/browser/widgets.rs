@@ -90,15 +90,12 @@ pub fn materialize(name: &str, dir: &Path) -> Result<PathBuf, String> {
 
 /// Default directory for materialized widgets (~/.local/share/weavr/widgets).
 pub fn default_dir() -> PathBuf {
-    directories::ProjectDirs::from("", "", "weavr")
-        .map(|d| d.data_dir().join("widgets"))
-        .unwrap_or_else(|| std::env::temp_dir().join("weavr-widgets"))
+    directories::ProjectDirs::from("", "", "weavr").map(|d| d.data_dir().join("widgets")).unwrap_or_else(|| std::env::temp_dir().join("weavr-widgets"))
 }
 
 /// Build the source URL for a widget and its parameter values.
 pub fn widget_url(name: &str, values: &[(String, String)]) -> String {
-    let q: Vec<String> =
-        values.iter().filter(|(_, v)| !v.is_empty()).map(|(k, v)| format!("{}={}", encode_query_value(k), encode_query_value(v))).collect();
+    let q: Vec<String> = values.iter().filter(|(_, v)| !v.is_empty()).map(|(k, v)| format!("{}={}", encode_query_value(k), encode_query_value(v))).collect();
     if q.is_empty() {
         format!("{WIDGET_SCHEME}{name}")
     } else {

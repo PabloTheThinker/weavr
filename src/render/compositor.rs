@@ -280,11 +280,7 @@ pub struct Compositor {
 const STAGING_SLOTS: usize = 3;
 
 fn premul_blend() -> wgpu::BlendState {
-    let c = wgpu::BlendComponent {
-        src_factor: wgpu::BlendFactor::One,
-        dst_factor: wgpu::BlendFactor::OneMinusSrcAlpha,
-        operation: wgpu::BlendOperation::Add,
-    };
+    let c = wgpu::BlendComponent { src_factor: wgpu::BlendFactor::One, dst_factor: wgpu::BlendFactor::OneMinusSrcAlpha, operation: wgpu::BlendOperation::Add };
     wgpu::BlendState { color: c, alpha: c }
 }
 
@@ -569,12 +565,7 @@ impl Compositor {
         let st = self.sources.get_mut(&id).unwrap();
         st.seq = seq;
         self.queue.write_texture(
-            wgpu::TexelCopyTextureInfo {
-                texture: &st.tex.texture,
-                mip_level: 0,
-                origin: wgpu::Origin3d::ZERO,
-                aspect: wgpu::TextureAspect::All,
-            },
+            wgpu::TexelCopyTextureInfo { texture: &st.tex.texture, mip_level: 0, origin: wgpu::Origin3d::ZERO, aspect: wgpu::TextureAspect::All },
             &f.data,
             wgpu::TexelCopyBufferLayout { offset: 0, bytes_per_row: Some(f.width * 4), rows_per_image: Some(f.height) },
             wgpu::Extent3d { width: f.width, height: f.height, depth_or_array_layers: 1 },
@@ -648,7 +639,8 @@ impl Compositor {
             match e {
                 EffectKind::ChromaKey { key, similarity, smoothness, spill } => {
                     let c = key.to_f32();
-                    passes.push((FxUniform { p0: [c[0], c[1], c[2], *similarity], p1: [*smoothness, *spill, 0.0, 0.0], kind: 1.0, ..Default::default() }, None));
+                    passes
+                        .push((FxUniform { p0: [c[0], c[1], c[2], *similarity], p1: [*smoothness, *spill, 0.0, 0.0], kind: 1.0, ..Default::default() }, None));
                 }
                 EffectKind::ColorCorrection { brightness, contrast, saturation, hue, gamma, temperature } => {
                     passes.push((

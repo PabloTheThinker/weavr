@@ -128,12 +128,7 @@ impl WeavrApp {
     /// All selected layers in the edited scene, bottom to top.
     pub(super) fn selection(&self) -> Vec<LayerId> {
         let Some(scene) = self.edit_scene_id().and_then(|id| self.project.scene(id)) else { return vec![] };
-        scene
-            .layers
-            .iter()
-            .filter(|l| Some(l.id) == self.selected_layer || self.multi_selected.contains(&l.id))
-            .map(|l| l.id)
-            .collect()
+        scene.layers.iter().filter(|l| Some(l.id) == self.selected_layer || self.multi_selected.contains(&l.id)).map(|l| l.id).collect()
     }
 
     pub(super) fn copy_selection(&mut self) {
@@ -341,10 +336,7 @@ impl WeavrApp {
                 let portrait = matches!(canvas.as_deref(), Some(c) if c.eq_ignore_ascii_case("portrait"));
                 let mut t = if portrait { self.project.transition_for(Canvas::Portrait) } else { self.project.transition.clone() };
                 if let Some(k) = kind {
-                    t.kind = TransitionKind::ALL
-                        .into_iter()
-                        .find(|x| x.label().eq_ignore_ascii_case(&k))
-                        .ok_or(format!("unknown transition '{k}'"))?;
+                    t.kind = TransitionKind::ALL.into_iter().find(|x| x.label().eq_ignore_ascii_case(&k)).ok_or(format!("unknown transition '{k}'"))?;
                 }
                 if let Some(d) = duration_ms {
                     t.duration_ms = d.clamp(0, 10_000);
@@ -363,11 +355,7 @@ impl WeavrApp {
                     None => self.edit_scene_id().ok_or("no scene")?,
                 };
                 let sc = self.project.scene_mut(sid).ok_or("no scene")?;
-                let l = sc
-                    .layers
-                    .iter_mut()
-                    .find(|l| l.name.eq_ignore_ascii_case(&layer) || l.id.to_string() == layer)
-                    .ok_or(format!("no layer '{layer}'"))?;
+                let l = sc.layers.iter_mut().find(|l| l.name.eq_ignore_ascii_case(&layer) || l.id.to_string() == layer).ok_or(format!("no layer '{layer}'"))?;
                 let e = match effect.parse::<usize>() {
                     Ok(i) => l.effects.get_mut(i),
                     Err(_) => l.effects.iter_mut().find(|e| e.kind.label().eq_ignore_ascii_case(&effect)),

@@ -102,9 +102,7 @@ pub struct RecordingSettings {
 
 impl Default for RecordingSettings {
     fn default() -> Self {
-        let folder = directories::UserDirs::new()
-            .and_then(|u| u.video_dir().map(|p| p.join("Weavr")))
-            .unwrap_or_else(|| PathBuf::from("~/Videos/Weavr"));
+        let folder = directories::UserDirs::new().and_then(|u| u.video_dir().map(|p| p.join("Weavr"))).unwrap_or_else(|| PathBuf::from("~/Videos/Weavr"));
         Self { folder, format: RecordingFormat::Mp4Remux, canvas: Canvas::Landscape }
     }
 }
@@ -129,7 +127,11 @@ impl Destination {
     pub fn publish_url(&self, key: &str) -> String {
         let base = self.url.trim().trim_end_matches('/');
         let key = key.trim().trim_start_matches('/');
-        if key.is_empty() { base.to_string() } else { format!("{base}/{key}") }
+        if key.is_empty() {
+            base.to_string()
+        } else {
+            format!("{base}/{key}")
+        }
     }
     pub fn presets() -> Vec<Destination> {
         vec![
@@ -257,9 +259,7 @@ pub struct ConfigPaths {
 impl ConfigPaths {
     /// ~/.config/weavr (respects $XDG_CONFIG_HOME).
     pub fn default_dir() -> PathBuf {
-        directories::BaseDirs::new()
-            .map(|b| b.config_dir().join("weavr"))
-            .unwrap_or_else(|| PathBuf::from(".weavr"))
+        directories::BaseDirs::new().map(|b| b.config_dir().join("weavr")).unwrap_or_else(|| PathBuf::from(".weavr"))
     }
     pub fn new(dir: impl Into<PathBuf>) -> Self {
         Self { dir: dir.into() }
@@ -372,11 +372,7 @@ mod tests {
         for k in SourceKind::templates() {
             p.add_source_to_scene(s, SourceConfig::new(k.type_label(), k), 1080);
         }
-        p.add_source_to_scene(
-            s,
-            SourceConfig::new("Logo", SourceKind::Color { color: Rgba([1, 2, 3, 4]), size: (8, 8) }),
-            1080,
-        );
+        p.add_source_to_scene(s, SourceConfig::new("Logo", SourceKind::Color { color: Rgba([1, 2, 3, 4]), size: (8, 8) }), 1080);
         let mic = p.sources.iter().find(|s| matches!(s.kind, SourceKind::AudioInput { .. })).unwrap().id;
         p.audio.link = crate::audio::mixer::AudioLink::PerScene;
         p.audio.set_muted(mic, Some(s), true);

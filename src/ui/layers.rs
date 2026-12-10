@@ -166,7 +166,11 @@ impl WeavrApp {
             egui::ScrollArea::vertical().id_salt("reuse").max_height(140.0).show(ui, |ui| {
                 for (id, name) in existing {
                     let glyph = self.project.source(id).map(|s| icon_for(&s.kind)).unwrap_or(icon::SQUARE);
-                    if ui.button(format!("{glyph}  {name}")).on_hover_text("Add another layer that shows this source (changes to the source apply to every layer)").clicked() {
+                    if ui
+                        .button(format!("{glyph}  {name}"))
+                        .on_hover_text("Add another layer that shows this source (changes to the source apply to every layer)")
+                        .clicked()
+                    {
                         if let Some(scene_id) = self.edit_scene_id() {
                             let short = self.short_side();
                             if let Some(l) = self.project.add_layer_for_source(scene_id, id, short) {
@@ -212,7 +216,9 @@ impl WeavrApp {
                     ui.add_space(theme::sp::S);
                     ui.vertical(|ui| {
                         ui.label(RichText::new("No layers yet.").color(theme::TEXT_DIM));
-                        ui.label(RichText::new(format!("Use {} or drop a file on the canvas.", icon::PLUS)).size(theme::font::CAPTION).color(theme::TEXT_FAINT));
+                        ui.label(
+                            RichText::new(format!("Use {} or drop a file on the canvas.", icon::PLUS)).size(theme::font::CAPTION).color(theme::TEXT_FAINT),
+                        );
                     });
                 });
             }
@@ -250,8 +256,22 @@ impl WeavrApp {
                 }
                 let glyph = src.map(|s| icon_for(&s.kind)).unwrap_or(icon::QUESTION);
                 let dim = !layer.visible;
-                p.text(rect.left_center() + egui::vec2(16.0, 0.0), egui::Align2::CENTER_CENTER, glyph, theme::font::icon(theme::font::ICON), if selected { theme::TEXT } else { theme::TEXT_DIM });
-                let name_w = rect.width() - 32.0 - if show_lock { 52.0 } else if show_eye { 28.0 } else { 8.0 };
+                p.text(
+                    rect.left_center() + egui::vec2(16.0, 0.0),
+                    egui::Align2::CENTER_CENTER,
+                    glyph,
+                    theme::font::icon(theme::font::ICON),
+                    if selected { theme::TEXT } else { theme::TEXT_DIM },
+                );
+                let name_w = rect.width()
+                    - 32.0
+                    - if show_lock {
+                        52.0
+                    } else if show_eye {
+                        28.0
+                    } else {
+                        8.0
+                    };
                 let galley = theme::truncated(ui, &layer.name, theme::font::body(), if dim { theme::TEXT_FAINT } else { theme::TEXT }, name_w);
                 p.galley(egui::pos2(rect.left() + 32.0, rect.center().y - galley.size().y * 0.5), galley, theme::TEXT);
                 // Hidden / locked show in secondary text; hover brightens.
@@ -286,7 +306,11 @@ impl WeavrApp {
                         let target = ((p0.y - rect.top()) / (row_h + ui.spacing().item_spacing.y)).floor() as isize;
                         let line_y = rect.top() + target as f32 * (row_h + ui.spacing().item_spacing.y) - 2.0;
                         if target != 0 {
-                            ui.painter().hline(rect.x_range(), line_y.clamp(rect.top() - (pos as f32) * row_h, rect.top() + ((n - pos) as f32) * row_h), egui::Stroke::new(2.0, theme::ACCENT_TEXT));
+                            ui.painter().hline(
+                                rect.x_range(),
+                                line_y.clamp(rect.top() - (pos as f32) * row_h, rect.top() + ((n - pos) as f32) * row_h),
+                                egui::Stroke::new(2.0, theme::ACCENT_TEXT),
+                            );
                         }
                     }
                 }
@@ -312,12 +336,18 @@ impl WeavrApp {
                         actions.push(LayerAction::Copy(layer.id));
                         ui.close();
                     }
-                    if ui.add_enabled(!self.layer_clipboard.is_empty(), egui::Button::new(format!("{}  Paste", icon::CLIPBOARD_TEXT)).shortcut_text("Ctrl+V")).clicked() {
+                    if ui
+                        .add_enabled(!self.layer_clipboard.is_empty(), egui::Button::new(format!("{}  Paste", icon::CLIPBOARD_TEXT)).shortcut_text("Ctrl+V"))
+                        .clicked()
+                    {
                         actions.push(LayerAction::Paste);
                         ui.close();
                     }
                     ui.separator();
-                    if ui.button(format!("{}  {}", if layer.visible { icon::EYE_SLASH } else { icon::EYE }, if layer.visible { "Hide" } else { "Show" })).clicked() {
+                    if ui
+                        .button(format!("{}  {}", if layer.visible { icon::EYE_SLASH } else { icon::EYE }, if layer.visible { "Hide" } else { "Show" }))
+                        .clicked()
+                    {
                         actions.push(LayerAction::ToggleVisible(layer.id));
                         ui.close();
                     }
@@ -436,7 +466,13 @@ impl WeavrApp {
             return;
         };
         let status = self.engine.sources.status(source_id).map(|s| s.label()).unwrap_or_else(|| "Stopped".into());
-        let status_col = if status.starts_with("Error") { theme::WARN } else if status == "Live" { theme::TEXT_DIM } else { theme::TEXT_FAINT };
+        let status_col = if status.starts_with("Error") {
+            theme::WARN
+        } else if status == "Live" {
+            theme::TEXT_DIM
+        } else {
+            theme::TEXT_FAINT
+        };
         let mut s = src.clone();
         let mut pick: Option<&'static str> = None;
         let mut repick = false;

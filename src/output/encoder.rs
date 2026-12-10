@@ -150,12 +150,7 @@ impl VideoEncoder {
                 EncoderPreset::Performance => "superfast",
             };
             match self {
-                VideoEncoder::X265 => vec![
-                    one("bitrate", br),
-                    one("key-int-max", gop),
-                    one("speed-preset", speed.into()),
-                    one("tune", "zerolatency".into()),
-                ],
+                VideoEncoder::X265 => vec![one("bitrate", br), one("key-int-max", gop), one("speed-preset", speed.into()), one("tune", "zerolatency".into())],
                 _ => vec![
                     one("bitrate", br),
                     one("key-int-max", gop),
@@ -264,10 +259,7 @@ pub fn encoder_report(refresh: bool) -> EncoderReport {
 
 /// First working NVENC element for the codec, else the CPU encoder (pure).
 pub fn first_working(codec: VideoCodec, gst: (u32, u32), probes: &[EncoderProbe]) -> VideoEncoder {
-    nvenc_candidates(codec, gst)
-        .into_iter()
-        .find(|e| probes.iter().any(|p| p.encoder == *e && p.works))
-        .unwrap_or(VideoEncoder::software(codec))
+    nvenc_candidates(codec, gst).into_iter().find(|e| probes.iter().any(|p| p.encoder == *e && p.works)).unwrap_or(VideoEncoder::software(codec))
 }
 
 fn nvenc_available(codec: VideoCodec) -> Option<VideoEncoder> {
@@ -329,9 +321,7 @@ impl AudioEncoder {
 }
 
 pub fn choose_audio_encoder() -> Option<AudioEncoder> {
-    [AudioEncoder::Fdk, AudioEncoder::Libav, AudioEncoder::VoAac]
-        .into_iter()
-        .find(|e| gst::ElementFactory::find(e.factory()).is_some())
+    [AudioEncoder::Fdk, AudioEncoder::Libav, AudioEncoder::VoAac].into_iter().find(|e| gst::ElementFactory::find(e.factory()).is_some())
 }
 
 #[cfg(test)]

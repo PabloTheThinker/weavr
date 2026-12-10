@@ -6,8 +6,8 @@ use egui::RichText;
 use super::theme::{self, icon};
 use super::{SettingsTab, WeavrApp};
 use crate::config::{Destination, EncoderPref, EncoderPreset, RecordingFormat};
-use crate::output::encoder::{self, VideoCodec};
 use crate::model::Canvas;
+use crate::output::encoder::{self, VideoCodec};
 use crate::secrets;
 
 impl WeavrApp {
@@ -17,7 +17,11 @@ impl WeavrApp {
         let screen = ctx.content_rect();
         let size = egui::vec2(820.0f32.min(screen.width() - 80.0), 640.0f32.min(screen.height() - 80.0));
         // Dim the studio behind the dialog.
-        ctx.layer_painter(egui::LayerId::new(egui::Order::Middle, egui::Id::unique("settings-dim"))).rect_filled(screen, 0, egui::Color32::from_black_alpha(110));
+        ctx.layer_painter(egui::LayerId::new(egui::Order::Middle, egui::Id::unique("settings-dim"))).rect_filled(
+            screen,
+            0,
+            egui::Color32::from_black_alpha(110),
+        );
         egui::Window::new(RichText::new("Settings").font(theme::font::title3()))
             .id(egui::Id::unique("weavr-settings"))
             .open(&mut open)
@@ -33,7 +37,14 @@ impl WeavrApp {
                         ui.set_width(170.0);
                         #[allow(clippy::type_complexity)]
                         let groups: [(&str, &[(SettingsTab, &str, &str)]); 3] = [
-                            ("Studio", &[(SettingsTab::Video, icon::MONITOR, "Video"), (SettingsTab::Transitions, icon::FILM_SLATE, "Transitions"), (SettingsTab::Audio, icon::SPEAKER_HIGH, "Audio")]),
+                            (
+                                "Studio",
+                                &[
+                                    (SettingsTab::Video, icon::MONITOR, "Video"),
+                                    (SettingsTab::Transitions, icon::FILM_SLATE, "Transitions"),
+                                    (SettingsTab::Audio, icon::SPEAKER_HIGH, "Audio"),
+                                ],
+                            ),
                             (
                                 "Output",
                                 &[
@@ -66,7 +77,13 @@ impl WeavrApp {
                                 // One "selected" signal: the accent-tinted fill.
                                 let (rect, r) = theme::list_row(ui, theme::size::ROW, sel, egui::Sense::click());
                                 let col = if sel || r.hovered() { theme::TEXT } else { theme::TEXT_DIM };
-                                ui.painter().text(rect.left_center() + egui::vec2(16.0, 0.0), egui::Align2::CENTER_CENTER, *glyph, theme::font::icon(theme::font::ICON), col);
+                                ui.painter().text(
+                                    rect.left_center() + egui::vec2(16.0, 0.0),
+                                    egui::Align2::CENTER_CENTER,
+                                    *glyph,
+                                    theme::font::icon(theme::font::ICON),
+                                    col,
+                                );
                                 ui.painter().text(rect.left_center() + egui::vec2(32.0, 0.0), egui::Align2::LEFT_CENTER, *label, theme::font::body(), col);
                                 let r = r.on_hover_cursor(egui::CursorIcon::PointingHand);
                                 if r.clicked() {
@@ -80,23 +97,21 @@ impl WeavrApp {
                     ui.painter().rect_filled(sep, 0, theme::BORDER);
                     ui.add_space(theme::sp::L);
                     ui.vertical(|ui| {
-                        egui::ScrollArea::vertical().id_salt("settings-body").auto_shrink([false, false]).show(ui, |ui| {
-                            match self.settings_tab {
-                                SettingsTab::Video => self.video_tab(ui),
-                                SettingsTab::Output => self.encoder_tab(ui),
-                                SettingsTab::Destinations => self.destinations_tab(ui),
-                                SettingsTab::Recording => self.recording_tab(ui),
-                                SettingsTab::Control => self.control_tab(ui),
-                                SettingsTab::Audio => self.audio_tab(ui),
-                                SettingsTab::VirtualCamera => self.vcam_tab(ui),
-                                SettingsTab::Hotkeys => self.hotkeys_tab(ui),
-                                SettingsTab::Graphics => self.graphics_tab(ui),
-                                SettingsTab::Transitions => {
-                                    ui.label(RichText::new("Used when you switch scenes. Portrait can follow Landscape or have its own.").color(theme::TEXT_DIM));
-                                    ui.add_space(theme::sp::S);
-                                    ui.set_max_width(420.0);
-                                    self.transition_card_ui(ui);
-                                }
+                        egui::ScrollArea::vertical().id_salt("settings-body").auto_shrink([false, false]).show(ui, |ui| match self.settings_tab {
+                            SettingsTab::Video => self.video_tab(ui),
+                            SettingsTab::Output => self.encoder_tab(ui),
+                            SettingsTab::Destinations => self.destinations_tab(ui),
+                            SettingsTab::Recording => self.recording_tab(ui),
+                            SettingsTab::Control => self.control_tab(ui),
+                            SettingsTab::Audio => self.audio_tab(ui),
+                            SettingsTab::VirtualCamera => self.vcam_tab(ui),
+                            SettingsTab::Hotkeys => self.hotkeys_tab(ui),
+                            SettingsTab::Graphics => self.graphics_tab(ui),
+                            SettingsTab::Transitions => {
+                                ui.label(RichText::new("Used when you switch scenes. Portrait can follow Landscape or have its own.").color(theme::TEXT_DIM));
+                                ui.add_space(theme::sp::S);
+                                ui.set_max_width(420.0);
+                                self.transition_card_ui(ui);
                             }
                         });
                     });
@@ -148,7 +163,11 @@ impl WeavrApp {
         let e = &mut self.settings.encoder;
         egui::Grid::new("enc").num_columns(2).spacing([12.0, 8.0]).show(ui, |ui| {
             ui.label("Encoder");
-            let segs = [theme::Segment::new(EncoderPref::Auto, "Auto"), theme::Segment::new(EncoderPref::Nvenc, "NVENC"), theme::Segment::new(EncoderPref::X264, "x264")];
+            let segs = [
+                theme::Segment::new(EncoderPref::Auto, "Auto"),
+                theme::Segment::new(EncoderPref::Nvenc, "NVENC"),
+                theme::Segment::new(EncoderPref::X264, "x264"),
+            ];
             theme::segmented(ui, "set-enc", &mut e.encoder, &segs, None);
             ui.end_row();
             ui.label("Preset");
@@ -202,7 +221,10 @@ impl WeavrApp {
         egui::CollapsingHeader::new("Encoder info").default_open(false).show(ui, |ui| {
             let refresh = ui.small_button("Re-probe encoders").on_hover_text("Run the detection again (e.g. after a driver update)").clicked();
             let r = encoder::encoder_report(refresh);
-            ui.label(RichText::new(format!("{}  ·  AAC: {}", r.gst_version, r.aac.map(|a| a.factory()).unwrap_or("none (install gst-libav)"))).size(theme::font::CAPTION));
+            ui.label(
+                RichText::new(format!("{}  ·  AAC: {}", r.gst_version, r.aac.map(|a| a.factory()).unwrap_or("none (install gst-libav)")))
+                    .size(theme::font::CAPTION),
+            );
             ui.label(RichText::new(format!("H.264 → {}   ·   HEVC → {}", r.h264.factory(), r.hevc.factory())).strong());
             egui::Grid::new("encprobe").num_columns(3).spacing([16.0, 2.0]).show(ui, |ui| {
                 for p in &r.probes {
@@ -314,9 +336,11 @@ impl WeavrApp {
             }
         });
         ui.label(
-            RichText::new("TikTok and other platforms show their server URL with the key in their live dashboard. Portrait destinations stream the 1080×1920 canvas.")
-                .size(theme::font::CAPTION)
-                .color(theme::TEXT_DIM),
+            RichText::new(
+                "TikTok and other platforms show their server URL with the key in their live dashboard. Portrait destinations stream the 1080×1920 canvas.",
+            )
+            .size(theme::font::CAPTION)
+            .color(theme::TEXT_DIM),
         );
         ui.add_space(theme::sp::S);
         theme::heading(ui, "Auto-reconnect");
@@ -343,7 +367,11 @@ impl WeavrApp {
                 ui.end_row();
             });
         });
-        ui.label(RichText::new("Delays double after each failed attempt and reset after 30 s of stable streaming. Changes apply to the next Go Live.").size(theme::font::CAPTION).color(theme::TEXT_DIM));
+        ui.label(
+            RichText::new("Delays double after each failed attempt and reset after 30 s of stable streaming. Changes apply to the next Go Live.")
+                .size(theme::font::CAPTION)
+                .color(theme::TEXT_DIM),
+        );
     }
 
     fn recording_tab(&mut self, ui: &mut egui::Ui) {
@@ -421,12 +449,15 @@ impl WeavrApp {
         egui::Grid::new("monitor").num_columns(2).spacing([12.0, 8.0]).show(ui, |ui| {
             ui.label("Device");
             ui.horizontal(|ui| {
-                egui::ComboBox::from_id_salt("monitor-dev").width(300.0).selected_text(m.device.clone().unwrap_or_else(|| "System default".into())).show_ui(ui, |ui| {
-                    ui.selectable_value(&mut m.device, None, "System default");
-                    for d in &devs {
-                        ui.selectable_value(&mut m.device, Some(d.clone()), d);
-                    }
-                });
+                egui::ComboBox::from_id_salt("monitor-dev").width(300.0).selected_text(m.device.clone().unwrap_or_else(|| "System default".into())).show_ui(
+                    ui,
+                    |ui| {
+                        ui.selectable_value(&mut m.device, None, "System default");
+                        for d in &devs {
+                            ui.selectable_value(&mut m.device, Some(d.clone()), d);
+                        }
+                    },
+                );
                 if ui.small_button("⟳").on_hover_text("Rescan devices").clicked() {
                     ui.data_mut(|d| d.remove::<Vec<String>>(id));
                 }
@@ -436,7 +467,11 @@ impl WeavrApp {
             ui.add(egui::Slider::new(&mut m.gain_db, -40.0..=6.0).suffix(" dB"));
             ui.end_row();
         });
-        ui.label(RichText::new("Set a channel's Monitor to \"Monitor only\" or \"Monitor and output\" in its ⚙ panel to hear it here.").size(theme::font::CAPTION).color(theme::TEXT_DIM));
+        ui.label(
+            RichText::new("Set a channel's Monitor to \"Monitor only\" or \"Monitor and output\" in its ⚙ panel to hear it here.")
+                .size(theme::font::CAPTION)
+                .color(theme::TEXT_DIM),
+        );
 
         ui.add_space(theme::sp::S);
         theme::heading(ui, "Output buses");
@@ -449,7 +484,9 @@ impl WeavrApp {
         });
         changed |= ui
             .checkbox(&mut a.drift_correction, "Clock-drift correction")
-            .on_hover_text("Resamples each device very slightly so mics and desktop audio on different clocks never drift, click or build up delay (adds ~30 ms).")
+            .on_hover_text(
+                "Resamples each device very slightly so mics and desktop audio on different clocks never drift, click or build up delay (adds ~30 ms).",
+            )
             .changed();
 
         ui.add_space(theme::sp::S);
@@ -512,15 +549,18 @@ impl WeavrApp {
                 theme::segmented(ui, "set-vcanvas", &mut v.canvas, &segs, None);
                 ui.end_row();
                 ui.label("Device");
-                let label = |p: &std::path::Path| devs.iter().find(|d| d.path == p).map(|d| format!("{} ({})", d.path.display(), d.label)).unwrap_or_else(|| p.display().to_string());
-                egui::ComboBox::from_id_salt("vcam-dev")
-                    .selected_text(v.device.as_deref().map(label).unwrap_or_else(|| "Automatic".into()))
-                    .show_ui(ui, |ui| {
+                let label = |p: &std::path::Path| {
+                    devs.iter().find(|d| d.path == p).map(|d| format!("{} ({})", d.path.display(), d.label)).unwrap_or_else(|| p.display().to_string())
+                };
+                egui::ComboBox::from_id_salt("vcam-dev").selected_text(v.device.as_deref().map(label).unwrap_or_else(|| "Automatic".into())).show_ui(
+                    ui,
+                    |ui| {
                         ui.selectable_value(&mut v.device, None, "Automatic (prefers the \"Weavr\" card)");
                         for d in &devs {
                             ui.selectable_value(&mut v.device, Some(d.path.clone()), label(&d.path));
                         }
-                    });
+                    },
+                );
                 ui.end_row();
             });
         });

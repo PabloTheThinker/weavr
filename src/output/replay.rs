@@ -88,14 +88,7 @@ pub struct PacketRing<T> {
 
 impl<T: Clone> PacketRing<T> {
     pub fn new(keep: Duration, max_bytes: usize) -> Self {
-        Self {
-            packets: VecDeque::new(),
-            keyframes: VecDeque::new(),
-            keep_ns: keep.as_nanos() as u64,
-            max_bytes,
-            bytes: 0,
-            newest_ns: 0,
-        }
+        Self { packets: VecDeque::new(), keyframes: VecDeque::new(), keep_ns: keep.as_nanos() as u64, max_bytes, bytes: 0, newest_ns: 0 }
     }
 
     pub fn set_keep(&mut self, keep: Duration) {
@@ -193,12 +186,7 @@ impl ReplayTap {
     pub fn new(canvas: Canvas, seconds: u32) -> Arc<Self> {
         // Keep one extra GOP of slack so a clip of `seconds` is always full.
         let keep = Duration::from_secs(seconds.clamp(MIN_SECONDS, MAX_SECONDS) as u64 + 2);
-        Arc::new(Self {
-            canvas,
-            ring: Mutex::new(PacketRing::new(keep, MAX_BYTES)),
-            video_caps: Mutex::new(None),
-            audio_caps: Mutex::new(None),
-        })
+        Arc::new(Self { canvas, ring: Mutex::new(PacketRing::new(keep, MAX_BYTES)), video_caps: Mutex::new(None), audio_caps: Mutex::new(None) })
     }
 
     /// Wire the appsinks of a replay branch to this tap.

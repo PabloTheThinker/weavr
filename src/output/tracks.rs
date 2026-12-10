@@ -91,7 +91,11 @@ pub fn ffmetadata(spans: &[(u64, u64, String)]) -> String {
 /// "1:02:03" / "2:03".
 pub fn fmt_hms(d: std::time::Duration) -> String {
     let s = d.as_secs();
-    if s >= 3600 { format!("{}:{:02}:{:02}", s / 3600, s / 60 % 60, s % 60) } else { format!("{}:{:02}", s / 60, s % 60) }
+    if s >= 3600 {
+        format!("{}:{:02}:{:02}", s / 3600, s / 60 % 60, s % 60)
+    } else {
+        format!("{}:{:02}", s / 60, s % 60)
+    }
 }
 
 #[cfg(test)]
@@ -116,10 +120,7 @@ mod tests {
             Chapter { at_ns: 99 * S, title: "after the end".into() },
         ];
         let spans = chapter_spans(&marks, 60 * S);
-        assert_eq!(
-            spans,
-            vec![(0, 10 * S, "Start".to_string()), (10 * S, 30 * S, "Intro (fixed)".to_string()), (30 * S, 60 * S, "Q&A".to_string())]
-        );
+        assert_eq!(spans, vec![(0, 10 * S, "Start".to_string()), (10 * S, 30 * S, "Intro (fixed)".to_string()), (30 * S, 60 * S, "Q&A".to_string())]);
         assert!(chapter_spans(&[], 60 * S).is_empty());
         // a marker right at the start becomes the first chapter
         let spans = chapter_spans(&[Chapter { at_ns: 200_000_000, title: "Go".into() }], 5 * S);

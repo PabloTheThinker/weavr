@@ -4039,7 +4039,7 @@ dependencies = [
 
 [[package]]
 name = "weavr"
-version = "0.1.0"
+version = "1.3.0"
 dependencies = [
  "ab_glyph",
  "anyhow",

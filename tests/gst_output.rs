@@ -19,7 +19,8 @@ fn have(el: &str) -> bool {
 #[test]
 fn record_remux_and_rtmp_failure() {
     gstreamer::init().unwrap();
-    let needed = ["appsrc", "x264enc", "h264parse", "matroskamux", "matroskademux", "mp4mux", "flvmux", "rtmp2sink", "aacparse", "tee", "videoconvert", "audioconvert"];
+    let needed =
+        ["appsrc", "x264enc", "h264parse", "matroskamux", "matroskademux", "mp4mux", "flvmux", "rtmp2sink", "aacparse", "tee", "videoconvert", "audioconvert"];
     let missing: Vec<_> = needed.iter().filter(|e| !have(e)).collect();
     if !missing.is_empty() || weavr::output::encoder::choose_audio_encoder().is_none() {
         eprintln!("missing GStreamer elements {missing:?}; skipping");
@@ -102,9 +103,8 @@ fn record_remux_and_rtmp_failure() {
     let check = gstreamer::parse::launch(&format!("filesrc location={} ! decodebin ! fakesink", mp4.display())).unwrap();
     check.set_state(gstreamer::State::Playing).unwrap();
     let bus = check.bus().unwrap();
-    let msg = bus
-        .timed_pop_filtered(gstreamer::ClockTime::from_seconds(20), &[gstreamer::MessageType::Eos, gstreamer::MessageType::Error])
-        .expect("decode finished");
+    let msg =
+        bus.timed_pop_filtered(gstreamer::ClockTime::from_seconds(20), &[gstreamer::MessageType::Eos, gstreamer::MessageType::Error]).expect("decode finished");
     assert_eq!(msg.type_(), gstreamer::MessageType::Eos, "mp4 decodes cleanly: {msg:?}");
     let _ = check.set_state(gstreamer::State::Null);
     assert!(!p.has_branches());
@@ -420,11 +420,13 @@ fn multitrack_recording_with_chapters() {
         }
         p.push_video(ReadFrame { canvas: Canvas::Landscape, width: w, height: h, data });
         let tone = |hz: f32| -> Vec<f32> {
-            (0..1600).flat_map(|k| {
-                let t = (i * 1600 + k) as f32 / 48000.0;
-                let v = 0.2 * (t * hz * std::f32::consts::TAU).sin();
-                [v, v]
-            }).collect()
+            (0..1600)
+                .flat_map(|k| {
+                    let t = (i * 1600 + k) as f32 / 48000.0;
+                    let v = 0.2 * (t * hz * std::f32::consts::TAU).sin();
+                    [v, v]
+                })
+                .collect()
         };
         let mix = MixOutput { master: tone(440.0), tracks: std::array::from_fn(|t| tone(220.0 * (t + 1) as f32)), vod: tone(330.0), monitor: vec![] };
         p.push_audio_mix(&mix);
@@ -500,7 +502,12 @@ fn bursty_frames_remux_with_monotonic_pts() {
             let i = burst * 4 + k;
             let data: Vec<u8> = (0..w * h).flat_map(|j| [((j % w + i * 4) % 256) as u8, 80, 40, 255]).collect();
             p.push_video(ReadFrame { canvas: Canvas::Landscape, width: w, height: h, data });
-            let audio: Vec<f32> = (0..1600).flat_map(|n| { let v = 0.2 * ((i * 1600 + n) as f32 / 48000.0 * 2765.0).sin(); [v, v] }).collect();
+            let audio: Vec<f32> = (0..1600)
+                .flat_map(|n| {
+                    let v = 0.2 * ((i * 1600 + n) as f32 / 48000.0 * 2765.0).sin();
+                    [v, v]
+                })
+                .collect();
             p.push_audio(&audio);
         }
         let next = start + Duration::from_millis(133 * (burst as u64 + 1));

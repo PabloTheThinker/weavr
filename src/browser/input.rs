@@ -4,14 +4,33 @@
 /// One input event for a page, in page (viewport) pixels.
 #[derive(Debug, Clone, PartialEq)]
 pub enum BrowserInput {
-    MouseMove { x: f64, y: f64 },
+    MouseMove {
+        x: f64,
+        y: f64,
+    },
     /// `button`: 1 = left, 2 = middle, 3 = right (X11/GStreamer numbering).
-    MouseDown { button: i32, x: f64, y: f64 },
-    MouseUp { button: i32, x: f64, y: f64 },
+    MouseDown {
+        button: i32,
+        x: f64,
+        y: f64,
+    },
+    MouseUp {
+        button: i32,
+        x: f64,
+        y: f64,
+    },
     /// Wheel deltas in "lines"; positive y scrolls down.
-    Scroll { x: f64, y: f64, dx: f64, dy: f64 },
+    Scroll {
+        x: f64,
+        y: f64,
+        dx: f64,
+        dy: f64,
+    },
     /// An XKB keysym name ("Return", "a", "U20AC").
-    Key { name: String, pressed: bool },
+    Key {
+        name: String,
+        pressed: bool,
+    },
 }
 
 /// Map a point inside the displayed image `view` (x, y, w, h in UI points)
@@ -150,19 +169,12 @@ pub fn gst_navigation_fields(ev: &BrowserInput) -> (&'static str, Vec<(&'static 
     use NavValue::*;
     match ev {
         BrowserInput::MouseMove { x, y } => ("mouse-move", vec![("pointer_x", F(*x)), ("pointer_y", F(*y))]),
-        BrowserInput::MouseDown { button, x, y } => {
-            ("mouse-button-press", vec![("button", I(*button)), ("pointer_x", F(*x)), ("pointer_y", F(*y))])
+        BrowserInput::MouseDown { button, x, y } => ("mouse-button-press", vec![("button", I(*button)), ("pointer_x", F(*x)), ("pointer_y", F(*y))]),
+        BrowserInput::MouseUp { button, x, y } => ("mouse-button-release", vec![("button", I(*button)), ("pointer_x", F(*x)), ("pointer_y", F(*y))]),
+        BrowserInput::Scroll { x, y, dx, dy } => {
+            ("mouse-scroll", vec![("pointer_x", F(*x)), ("pointer_y", F(*y)), ("delta_pointer_x", F(*dx)), ("delta_pointer_y", F(*dy))])
         }
-        BrowserInput::MouseUp { button, x, y } => {
-            ("mouse-button-release", vec![("button", I(*button)), ("pointer_x", F(*x)), ("pointer_y", F(*y))])
-        }
-        BrowserInput::Scroll { x, y, dx, dy } => (
-            "mouse-scroll",
-            vec![("pointer_x", F(*x)), ("pointer_y", F(*y)), ("delta_pointer_x", F(*dx)), ("delta_pointer_y", F(*dy))],
-        ),
-        BrowserInput::Key { name, pressed } => {
-            (if *pressed { "key-press" } else { "key-release" }, vec![("key", S(name.clone()))])
-        }
+        BrowserInput::Key { name, pressed } => (if *pressed { "key-press" } else { "key-release" }, vec![("key", S(name.clone()))]),
     }
 }
 

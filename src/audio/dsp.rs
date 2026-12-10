@@ -6,16 +6,28 @@ use serde::{Deserialize, Serialize};
 pub const SILENCE_DB: f32 = -100.0;
 
 pub fn db_to_lin(db: f32) -> f32 {
-    if db <= SILENCE_DB { 0.0 } else { 10f32.powf(db / 20.0) }
+    if db <= SILENCE_DB {
+        0.0
+    } else {
+        10f32.powf(db / 20.0)
+    }
 }
 
 pub fn lin_to_db(x: f32) -> f32 {
-    if x <= 1e-5 { SILENCE_DB } else { (20.0 * x.log10()).max(SILENCE_DB) }
+    if x <= 1e-5 {
+        SILENCE_DB
+    } else {
+        (20.0 * x.log10()).max(SILENCE_DB)
+    }
 }
 
 /// One-pole smoothing coefficient for a time constant in ms.
 pub fn time_coeff(ms: f32, sample_rate: f32) -> f32 {
-    if ms <= 0.0 { 0.0 } else { (-1.0 / (ms * 0.001 * sample_rate)).exp() }
+    if ms <= 0.0 {
+        0.0
+    } else {
+        (-1.0 / (ms * 0.001 * sample_rate)).exp()
+    }
 }
 
 /// Apply a gain that ramps linearly from `from` to `to` across the block

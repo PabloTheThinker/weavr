@@ -21,8 +21,8 @@ use uuid::Uuid;
 
 use crate::config::{Destination, RecordingFormat, Settings};
 use crate::model::Canvas;
-use reconnect::{Backoff, ReconnectSettings, StallWatch};
 pub use pipeline::{BranchKind, OutputEvent, OutputPipeline, RecordingEncoder};
+use reconnect::{Backoff, ReconnectSettings, StallWatch};
 
 pub type SharedOutputs = Arc<RwLock<[Option<Arc<OutputPipeline>>; 2]>>;
 
@@ -65,7 +65,11 @@ pub struct Health {
 impl Health {
     pub fn drop_percent(&self) -> f64 {
         let total = self.frames_pushed + self.frames_dropped;
-        if total == 0 { 0.0 } else { self.frames_dropped as f64 * 100.0 / total as f64 }
+        if total == 0 {
+            0.0
+        } else {
+            self.frames_dropped as f64 * 100.0 / total as f64
+        }
     }
 }
 
@@ -74,9 +78,15 @@ impl Health {
 pub enum StreamState {
     Live,
     /// Waiting to retry after a drop.
-    Reconnecting { attempt: String, at: Instant, error: String },
+    Reconnecting {
+        attempt: String,
+        at: Instant,
+        error: String,
+    },
     /// Gave up (or reconnect is off). Cleared by the next start.
-    Failed { error: String },
+    Failed {
+        error: String,
+    },
 }
 
 /// One destination the user started. It stays here while it reconnects, so
@@ -202,11 +212,7 @@ impl OutputManager {
         if let Some(e) = self.streams.get(&dest) {
             return Some(match (e.branch.is_some(), e.retry_at) {
                 (true, _) => StreamState::Live,
-                (false, at) => StreamState::Reconnecting {
-                    attempt: e.backoff.progress(),
-                    at: at.unwrap_or_else(Instant::now),
-                    error: e.last_error.clone(),
-                },
+                (false, at) => StreamState::Reconnecting { attempt: e.backoff.progress(), at: at.unwrap_or_else(Instant::now), error: e.last_error.clone() },
             });
         }
         self.failed.get(&dest).map(|error| StreamState::Failed { error: error.clone() })
@@ -515,7 +521,11 @@ impl OutputManager {
             }
             None => {
                 let e = self.streams.remove(&dest).unwrap();
-                let msg = if e.settings.reconnect.enabled { format!("{}: gave up reconnecting ({error})", e.name) } else { format!("{}: stream ended ({error})", e.name) };
+                let msg = if e.settings.reconnect.enabled {
+                    format!("{}: gave up reconnecting ({error})", e.name)
+                } else {
+                    format!("{}: stream ended ({error})", e.name)
+                };
                 self.failed.insert(dest, error);
                 self.release_if_idle(e.canvas);
                 Some(msg)
@@ -527,7 +537,8 @@ impl OutputManager {
     /// for stalls and for a stable connection (which resets the backoff).
     fn supervise(&mut self, notes: &mut Vec<String>) {
         let now = Instant::now();
-        let due: Vec<Uuid> = self.streams.iter().filter(|(_, e)| e.branch.is_none() && e.retry_at.map(|t| now >= t).unwrap_or(false)).map(|(k, _)| *k).collect();
+        let due: Vec<Uuid> =
+            self.streams.iter().filter(|(_, e)| e.branch.is_none() && e.retry_at.map(|t| now >= t).unwrap_or(false)).map(|(k, _)| *k).collect();
         for dest in due {
             let (canvas, url, settings) = {
                 let e = &self.streams[&dest];

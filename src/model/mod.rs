@@ -11,6 +11,6 @@ pub mod transition;
 
 pub use effects::{BlendMode, Effect, EffectKind, EffectPreset};
 pub use layout::{Crop, FitMode, Rect, Transform};
-pub use scene::{Canvas, Layer, Project, Scene, SceneId, LayerId};
+pub use scene::{Canvas, Layer, LayerId, Project, Scene, SceneId};
 pub use source::{SourceConfig, SourceId, SourceKind};
 pub use transition::{TransitionKind, TransitionSettings};

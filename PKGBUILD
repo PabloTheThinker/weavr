@@ -2,11 +2,11 @@
 # Local build: run `makepkg -si` in the project folder (it builds from the
 # checked-out sources; no download needed).
 pkgname=weavr-studio
-pkgver=0.1.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="Meld Studio-style live streaming and recording studio for Linux (Wayland), written in Rust"
 arch=('x86_64')
-url="https://pablothethinker.com"
+url="https://github.com/PabloTheThinker/weavr"
 license=('MIT')
 depends=(
   'gstreamer' 'gst-plugins-base' 'gst-plugins-good' 'gst-plugins-bad' 'gst-plugins-ugly'
@@ -59,5 +59,9 @@ package() {
   install -Dm755 "${srcdir}/target/release/weavr" "${pkgdir}/usr/bin/weavr"
   install -Dm644 packaging/weavr.desktop "${pkgdir}/usr/share/applications/weavr.desktop"
   install -Dm644 packaging/weavr.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/weavr.svg"
+  for _s in 16 24 32 48 64 128 256 512; do
+    install -Dm644 "assets/brand/icons/weavr-${_s}.png" "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/weavr.png"
+  done
   install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }

@@ -83,7 +83,15 @@ mod tests {
 
     #[test]
     fn ducks_while_trigger_speaks_then_recovers() {
-        let s = DuckSettings { enabled: true, trigger: Some(uuid::Uuid::nil()), threshold_db: -30.0, amount_db: -12.0, attack_ms: 50.0, hold_ms: 100.0, release_ms: 500.0 };
+        let s = DuckSettings {
+            enabled: true,
+            trigger: Some(uuid::Uuid::nil()),
+            threshold_db: -30.0,
+            amount_db: -12.0,
+            attack_ms: 50.0,
+            hold_ms: 100.0,
+            release_ms: 500.0,
+        };
         let mut d = Ducker::default();
         let dt = 0.01;
         // quiet trigger: nothing happens

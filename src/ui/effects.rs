@@ -161,7 +161,11 @@ impl WeavrApp {
         });
 
         if effects.is_empty() {
-            ui.label(RichText::new("No effects. Add a chroma key, color correction, LUT, blur, shadow or sharpen.").size(theme::font::CAPTION).color(theme::TEXT_DIM));
+            ui.label(
+                RichText::new("No effects. Add a chroma key, color correction, LUT, blur, shadow or sharpen.")
+                    .size(theme::font::CAPTION)
+                    .color(theme::TEXT_DIM),
+            );
         }
         let n = effects.len();
         for (i, e) in effects.iter_mut().enumerate() {
