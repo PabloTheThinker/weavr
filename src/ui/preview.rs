@@ -450,12 +450,19 @@ impl WeavrApp {
                         painter.rect_filled(hr, 1, Color32::WHITE);
                         painter.rect_stroke(hr, 1, Stroke::new(1.0, theme::ACCENT), StrokeKind::Outside);
                     }
-                    // Size tag under the box (canvas pixels).
+                    // Size tag (canvas pixels): inside the box along its bottom edge so it never
+                    // covers the layer below; under the box only when the box is too small.
                     if t.rotation == 0.0 {
                         let label = format!("{:.0} × {:.0}", t.rect.w, t.rect.h);
                         let g = painter.layout_no_wrap(label, theme::font::micro(), Color32::WHITE);
                         let bottom = to_screen(t.to_world(t.rect.center().0, t.rect.y + t.rect.h));
-                        let tag = egui::Rect::from_center_size(bottom + egui::vec2(0.0, 8.0 + 7.0), g.size() + egui::vec2(10.0, 2.0));
+                        let top = to_screen(t.to_world(t.rect.center().0, t.rect.y));
+                        let left = to_screen(t.to_world(t.rect.x, t.rect.y));
+                        let right = to_screen(t.to_world(t.rect.x + t.rect.w, t.rect.y));
+                        let size = g.size() + egui::vec2(10.0, 2.0);
+                        let fits_inside = bottom.y - top.y >= size.y + 30.0 && right.x - left.x >= size.x + 24.0;
+                        let dy = if fits_inside { -(8.0 + size.y * 0.5) } else { 8.0 + 7.0 };
+                        let tag = egui::Rect::from_center_size(bottom + egui::vec2(0.0, dy), size);
                         painter.rect_filled(tag, theme::radius::SMALL, theme::ACCENT);
                         painter.galley(tag.center() - g.size() * 0.5, g, Color32::WHITE);
                     }
