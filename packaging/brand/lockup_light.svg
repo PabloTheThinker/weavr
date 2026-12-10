@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+<rect width="1200" height="400" fill="#F5F5F7"/>
+<g transform="translate(174,70) scale(1)">
+  
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="104,68 152,188 200,68" stroke="#1D1D1F" stroke-width="24"/>
+    <line x1="116" y1="158" x2="140" y2="98" stroke="#F5F5F7" stroke-width="40" stroke-linecap="butt"/>
+    <polyline points="56,68 104,188 152,68" stroke="#1D1D1F" stroke-width="24"/>
+  </g>
+</g>
+<text x="436" y="262" font-family="Archivo" font-weight="800" font-size="190" letter-spacing="-4" fill="#1D1D1F">Weavr</text>
+</svg>

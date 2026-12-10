@@ -1,0 +1,677 @@
+active_scene = "40797c72-8149-4615-971c-e3bdbf83dd1e"
+
+[[sources]]
+id = "106b1c60-b755-4037-88f8-707a06ec54f3"
+name = "Screen"
+kind = "screen"
+show_cursor = true
+
+[[sources]]
+id = "c931df1c-255a-4107-a777-49dfa7ccf189"
+name = "Camera"
+kind = "camera"
+
+[[sources]]
+id = "23f07e1a-7fc6-4804-9824-584cf1020ef4"
+name = "Image"
+kind = "image"
+path = ""
+
+[[sources]]
+id = "c01dcc18-0c88-449a-b362-91083790ecc0"
+name = "Color"
+kind = "color"
+color = [
+    42,
+    69,
+    201,
+    255,
+]
+size = [
+    1920,
+    1080,
+]
+
+[[sources]]
+id = "3a3d7376-c810-4b1c-850f-b50027727b2a"
+name = "Text"
+kind = "text"
+text = "Hello from Weavr"
+font = "sans-serif"
+size = 96.0
+color = [
+    255,
+    255,
+    255,
+    255,
+]
+
+[[sources]]
+id = "56f8aca9-a27e-408b-951a-d6d76a960896"
+name = "Media"
+kind = "media_file"
+path = ""
+looping = true
+
+[[sources]]
+id = "402eb959-0432-4298-bedd-38d4947fc9ad"
+name = "Microphone"
+kind = "audio_input"
+
+[[sources]]
+id = "92769be9-7b28-47cf-9cd2-d8e41cdaf0c9"
+name = "Desktop audio"
+kind = "desktop_audio"
+
+[[sources]]
+id = "b6bc44f6-2d43-466b-aa03-014cfd09809b"
+name = "Logo"
+kind = "color"
+color = [
+    1,
+    2,
+    3,
+    4,
+]
+size = [
+    8,
+    8,
+]
+
+[[scenes]]
+id = "40797c72-8149-4615-971c-e3bdbf83dd1e"
+name = "Scene 1"
+
+[[scenes.layers]]
+id = "50e879e7-8128-47b2-ab9a-589f11952e31"
+name = "Screen"
+source = "106b1c60-b755-4037-88f8-707a06ec54f3"
+visible = true
+locked = false
+on_canvas = [
+    true,
+    true,
+]
+corner_radius = 24.0
+opacity = 1.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1920.0
+h = 1080.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1080.0
+h = 1920.0
+
+[scenes.layers.crop]
+left = 10.0
+top = 0.0
+right = 0.0
+bottom = 0.0
+
+[[scenes.layers]]
+id = "de3de29c-9d90-4c79-ba26-5ee97e4d4882"
+name = "Camera"
+source = "c931df1c-255a-4107-a777-49dfa7ccf189"
+visible = true
+locked = false
+on_canvas = [
+    true,
+    true,
+]
+corner_radius = 0.0
+opacity = 1.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1920.0
+h = 1080.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1080.0
+h = 1920.0
+
+[scenes.layers.crop]
+left = 0.0
+top = 0.0
+right = 0.0
+bottom = 0.0
+
+[[scenes.layers]]
+id = "34f88765-6a95-4e04-a184-bb99be08430f"
+name = "Image"
+source = "23f07e1a-7fc6-4804-9824-584cf1020ef4"
+visible = true
+locked = false
+on_canvas = [
+    true,
+    true,
+]
+corner_radius = 0.0
+opacity = 1.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1920.0
+h = 1080.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1080.0
+h = 1920.0
+
+[scenes.layers.crop]
+left = 0.0
+top = 0.0
+right = 0.0
+bottom = 0.0
+
+[[scenes.layers]]
+id = "ebc1ec5b-1842-4048-9a98-a3f8f6846ee6"
+name = "Color"
+source = "c01dcc18-0c88-449a-b362-91083790ecc0"
+visible = true
+locked = false
+on_canvas = [
+    true,
+    true,
+]
+corner_radius = 0.0
+opacity = 1.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1920.0
+h = 1080.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1080.0
+h = 1920.0
+
+[scenes.layers.crop]
+left = 0.0
+top = 0.0
+right = 0.0
+bottom = 0.0
+
+[[scenes.layers]]
+id = "7b20408f-ef24-4ff0-a9d2-038b910f691b"
+name = "Text"
+source = "3a3d7376-c810-4b1c-850f-b50027727b2a"
+visible = true
+locked = false
+on_canvas = [
+    true,
+    true,
+]
+corner_radius = 0.0
+opacity = 1.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 192.0
+y = 432.0
+w = 1536.0
+h = 216.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 108.0
+y = 768.0
+w = 864.0
+h = 384.0
+
+[scenes.layers.crop]
+left = 0.0
+top = 0.0
+right = 0.0
+bottom = 0.0
+
+[[scenes.layers]]
+id = "179e164a-f066-4a92-bfee-41c7bc85fee9"
+name = "Media"
+source = "56f8aca9-a27e-408b-951a-d6d76a960896"
+visible = true
+locked = false
+on_canvas = [
+    true,
+    true,
+]
+corner_radius = 0.0
+opacity = 1.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1920.0
+h = 1080.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1080.0
+h = 1920.0
+
+[scenes.layers.crop]
+left = 0.0
+top = 0.0
+right = 0.0
+bottom = 0.0
+
+[[scenes.layers]]
+id = "5d9e7f71-c59c-462f-a2f2-4659f5618f8b"
+name = "Logo"
+source = "b6bc44f6-2d43-466b-aa03-014cfd09809b"
+visible = true
+locked = false
+on_canvas = [
+    true,
+    true,
+]
+corner_radius = 0.0
+opacity = 1.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1920.0
+h = 1080.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1080.0
+h = 1920.0
+
+[scenes.layers.crop]
+left = 0.0
+top = 0.0
+right = 0.0
+bottom = 0.0
+
+[[scenes]]
+id = "2fef2a9a-1331-4c4a-9109-a6626fce8dc5"
+name = "Scene 1 copy"
+
+[[scenes.layers]]
+id = "52b7e187-239f-467e-b447-55ae482d3bb5"
+name = "Screen"
+source = "106b1c60-b755-4037-88f8-707a06ec54f3"
+visible = true
+locked = false
+on_canvas = [
+    true,
+    true,
+]
+corner_radius = 24.0
+opacity = 1.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1920.0
+h = 1080.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1080.0
+h = 1920.0
+
+[scenes.layers.crop]
+left = 10.0
+top = 0.0
+right = 0.0
+bottom = 0.0
+
+[[scenes.layers]]
+id = "a4d31c9d-3f59-4c40-bbed-760d54c83a54"
+name = "Camera"
+source = "c931df1c-255a-4107-a777-49dfa7ccf189"
+visible = true
+locked = false
+on_canvas = [
+    true,
+    true,
+]
+corner_radius = 0.0
+opacity = 1.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1920.0
+h = 1080.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1080.0
+h = 1920.0
+
+[scenes.layers.crop]
+left = 0.0
+top = 0.0
+right = 0.0
+bottom = 0.0
+
+[[scenes.layers]]
+id = "93a187ed-a486-4336-a5d3-79e39ed08009"
+name = "Image"
+source = "23f07e1a-7fc6-4804-9824-584cf1020ef4"
+visible = true
+locked = false
+on_canvas = [
+    true,
+    true,
+]
+corner_radius = 0.0
+opacity = 1.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1920.0
+h = 1080.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1080.0
+h = 1920.0
+
+[scenes.layers.crop]
+left = 0.0
+top = 0.0
+right = 0.0
+bottom = 0.0
+
+[[scenes.layers]]
+id = "4b9efe71-a5c6-4488-99a5-100e4120e872"
+name = "Color"
+source = "c01dcc18-0c88-449a-b362-91083790ecc0"
+visible = true
+locked = false
+on_canvas = [
+    true,
+    true,
+]
+corner_radius = 0.0
+opacity = 1.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1920.0
+h = 1080.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1080.0
+h = 1920.0
+
+[scenes.layers.crop]
+left = 0.0
+top = 0.0
+right = 0.0
+bottom = 0.0
+
+[[scenes.layers]]
+id = "9fe53e41-620b-48aa-afcc-4bcd13f41e5a"
+name = "Text"
+source = "3a3d7376-c810-4b1c-850f-b50027727b2a"
+visible = true
+locked = false
+on_canvas = [
+    true,
+    true,
+]
+corner_radius = 0.0
+opacity = 1.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 192.0
+y = 432.0
+w = 1536.0
+h = 216.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 108.0
+y = 768.0
+w = 864.0
+h = 384.0
+
+[scenes.layers.crop]
+left = 0.0
+top = 0.0
+right = 0.0
+bottom = 0.0
+
+[[scenes.layers]]
+id = "0080b90d-11d3-4ecb-b0aa-38f8beda538e"
+name = "Media"
+source = "56f8aca9-a27e-408b-951a-d6d76a960896"
+visible = true
+locked = false
+on_canvas = [
+    true,
+    true,
+]
+corner_radius = 0.0
+opacity = 1.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1920.0
+h = 1080.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1080.0
+h = 1920.0
+
+[scenes.layers.crop]
+left = 0.0
+top = 0.0
+right = 0.0
+bottom = 0.0
+
+[[scenes.layers]]
+id = "4bfc7732-bf73-482e-b4c0-c092c9e70777"
+name = "Logo"
+source = "b6bc44f6-2d43-466b-aa03-014cfd09809b"
+visible = true
+locked = false
+on_canvas = [
+    true,
+    true,
+]
+corner_radius = 0.0
+opacity = 1.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1920.0
+h = 1080.0
+
+[[scenes.layers.transforms]]
+fit = "fit"
+
+[scenes.layers.transforms.rect]
+x = 0.0
+y = 0.0
+w = 1080.0
+h = 1920.0
+
+[scenes.layers.crop]
+left = 0.0
+top = 0.0
+right = 0.0
+bottom = 0.0
+
+[audio]
+link = "per_scene"
+master_gain_db = 0.0
+
+[[audio.channels]]
+source = "56f8aca9-a27e-408b-951a-d6d76a960896"
+gain_db = 0.0
+muted = false
+
+[audio.channels.gate]
+enabled = false
+threshold_db = -45.0
+attack_ms = 2.0
+hold_ms = 150.0
+release_ms = 120.0
+
+[audio.channels.compressor]
+enabled = false
+threshold_db = -18.0
+ratio = 4.0
+attack_ms = 5.0
+release_ms = 80.0
+makeup_db = 0.0
+
+[[audio.channels]]
+source = "402eb959-0432-4298-bedd-38d4947fc9ad"
+gain_db = 0.0
+muted = false
+
+[audio.channels.gate]
+enabled = false
+threshold_db = -45.0
+attack_ms = 2.0
+hold_ms = 150.0
+release_ms = 120.0
+
+[audio.channels.compressor]
+enabled = false
+threshold_db = -18.0
+ratio = 4.0
+attack_ms = 5.0
+release_ms = 80.0
+makeup_db = 0.0
+
+[[audio.channels]]
+source = "92769be9-7b28-47cf-9cd2-d8e41cdaf0c9"
+gain_db = 0.0
+muted = false
+
+[audio.channels.gate]
+enabled = false
+threshold_db = -45.0
+attack_ms = 2.0
+hold_ms = 150.0
+release_ms = 120.0
+
+[audio.channels.compressor]
+enabled = false
+threshold_db = -18.0
+ratio = 4.0
+attack_ms = 5.0
+release_ms = 80.0
+makeup_db = 0.0
+
+[audio.scene_overrides.40797c72-8149-4615-971c-e3bdbf83dd1e.402eb959-0432-4298-bedd-38d4947fc9ad]
+muted = true
+gain_db = -3.0
+
+[transition]
+kind = "morph"
+duration_ms = 400

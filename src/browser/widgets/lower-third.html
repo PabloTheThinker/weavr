@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Weavr built-in widget: lower third. Params (query string):
+     name, title, accent (#hex), align (left|right), hold (seconds, 0 = stay), font -->
+<html><head><meta charset="utf-8"><title>Weavr lower third</title>
+<style>
+  :root { --accent: #2A45C9; --ink: #F2EFE8; --bg: rgba(10,10,12,0.86); }
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body { font-family: var(--font, "Archivo", "Inter", "Helvetica Neue", Arial, sans-serif); }
+  .wrap { position: absolute; bottom: 9vh; left: 5vw; display: flex; align-items: stretch; transform-origin: left center; }
+  .wrap.right { left: auto; right: 5vw; flex-direction: row-reverse; }
+  .bar { width: 0.9vh; background: var(--accent); box-shadow: 0 0 2.2vh var(--accent); transform: scaleY(0); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .card { background: var(--bg); padding: 1.6vh 3vh 1.8vh; clip-path: inset(0 100% 0 0); transition: clip-path .6s cubic-bezier(.7,0,.2,1) .2s; }
+  .right .card { clip-path: inset(0 0 0 100%); }
+  .name { color: var(--ink); font-weight: 800; font-size: 5vh; letter-spacing: .02em; line-height: 1.05; white-space: nowrap; }
+  .title { color: #9B9994; font-weight: 600; font-size: 2.6vh; letter-spacing: .14em; text-transform: uppercase; margin-top: .6vh; white-space: nowrap; }
+  .in .bar { transform: scaleY(1); }
+  .in .card { clip-path: inset(0 0 0 0) !important; }
+</style></head>
+<body>
+<div class="wrap" id="w"><div class="bar"></div><div class="card"><div class="name" id="n"></div><div class="title" id="t"></div></div></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var w = document.getElementById('w');
+  function apply(p) {
+    document.getElementById('n').textContent = p.get('name') || 'Your Name';
+    document.getElementById('t').textContent = p.get('title') || 'Your title here';
+    var a = p.get('accent'); if (a) document.documentElement.style.setProperty('--accent', a);
+    var f = p.get('font'); if (f) document.documentElement.style.setProperty('--font', f);
+    w.classList.toggle('right', p.get('align') === 'right');
+  }
+  function show() {
+    w.classList.remove('in'); void w.offsetWidth;
+    requestAnimationFrame(function () { w.classList.add('in'); });
+    var hold = parseFloat(q.get('hold') || '0');
+    if (hold > 0) setTimeout(function () { w.classList.remove('in'); }, hold * 1000);
+  }
+  apply(q); show();
+  // Live updates: Weavr (or the control API) can call weavrUpdate({name:..., title:...}).
+  window.weavrUpdate = function (o) { for (var k in o) q.set(k, o[k]); apply(q); show(); };
+  window.addEventListener('obsSourceVisibleChanged', function (e) { if (e.detail && e.detail.visible) show(); });
+})();
+</script></body></html>

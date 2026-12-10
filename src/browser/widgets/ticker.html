@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Weavr built-in widget: now playing / text ticker. Params (query string):
+     label (e.g. NOW PLAYING; empty hides it), text (items separated by |), speed (px per second, default 90),
+     accent (#hex), font -->
+<html><head><meta charset="utf-8"><title>Weavr ticker</title>
+<style>
+  :root { --accent: #2A45C9; --ink: #F2EFE8; }
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body { font-family: var(--font, "Archivo", "Inter", "Helvetica Neue", Arial, sans-serif); }
+  .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 7vh; display: flex; align-items: center;
+           background: rgba(10,10,12,.86); border-top: .35vh solid var(--accent); }
+  .label { flex: none; height: 100%; display: flex; align-items: center; padding: 0 3vh; background: var(--accent);
+           color: #fff; font-weight: 800; font-size: 2.6vh; letter-spacing: .18em; text-transform: uppercase; }
+  .label:empty { display: none; }
+  .viewport { position: relative; flex: 1; height: 100%; overflow: hidden; }
+  .track { position: absolute; top: 0; height: 100%; display: flex; align-items: center; white-space: nowrap; will-change: transform; }
+  .item { color: var(--ink); font-weight: 600; font-size: 3.2vh; padding-right: 6vh; }
+  .item::after { content: "\25C6"; color: var(--accent); font-size: 1.6vh; padding-left: 6vh; vertical-align: middle; }
+</style></head>
+<body>
+<div class="strip"><div class="label" id="label"></div><div class="viewport" id="vp"><div class="track" id="track"></div></div></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var track = document.getElementById('track'), vp = document.getElementById('vp');
+  var x = 0, last = performance.now(), speed = 90, copyWidth = 1;
+  function build() {
+    var lbl = q.get('label'); document.getElementById('label').textContent = lbl === null ? 'Now playing' : lbl;
+    var items = (q.get('text') || 'Welcome to the stream | Think in systems').split('|').map(function (s) { return s.trim(); }).filter(Boolean);
+    speed = parseFloat(q.get('speed') || '90') || 90;
+    var a = q.get('accent'); if (a) document.documentElement.style.setProperty('--accent', a);
+    var f = q.get('font'); if (f) document.documentElement.style.setProperty('--font', f);
+    track.innerHTML = '';
+    var one = document.createElement('div'); one.style.display = 'flex';
+    items.forEach(function (t) { var d = document.createElement('div'); d.className = 'item'; d.textContent = t; one.appendChild(d); });
+    track.appendChild(one);
+    copyWidth = Math.max(1, one.getBoundingClientRect().width);
+    var copies = Math.ceil(vp.clientWidth / copyWidth) + 1;
+    for (var i = 0; i < copies; i++) track.appendChild(one.cloneNode(true));
+    x = 0;
+  }
+  function frame(now) {
+    var dt = Math.min(0.1, (now - last) / 1000); last = now;
+    x -= speed * dt; if (-x >= copyWidth) x += copyWidth;
+    track.style.transform = 'translateX(' + x.toFixed(2) + 'px)';
+    requestAnimationFrame(frame);
+  }
+  build(); requestAnimationFrame(frame);
+  window.addEventListener('resize', build);
+  window.weavrUpdate = function (o) { for (var k in o) q.set(k, o[k]); build(); };
+})();
+</script></body></html>

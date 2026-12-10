@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Weavr
+GenericName=Live Streaming Studio
+Comment=Stream and record with dual landscape/portrait canvases
+Exec=weavr
+Icon=weavr
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+Keywords=stream;streaming;record;obs;meld;rtmp;twitch;youtube;tiktok;
+StartupWMClass=weavr

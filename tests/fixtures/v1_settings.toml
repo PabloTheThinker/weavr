@@ -1,0 +1,51 @@
+[video]
+short_side = 1080
+fps = 60
+
+[encoder]
+encoder = "auto"
+preset = "balanced"
+video_bitrate_kbps = 6000
+audio_bitrate_kbps = 160
+keyframe_interval_s = 2
+
+[recording]
+folder = "~/Videos/Weavr"
+format = "mp4_remux"
+canvas = "landscape"
+
+[[destinations]]
+id = "9e188ac6-54e2-4c86-a37b-45e43d3b345b"
+name = "YouTube"
+url = "rtmps://a.rtmps.youtube.com/live2"
+canvas = "landscape"
+enabled = true
+
+[[destinations]]
+id = "003aea09-7014-4ebe-a70a-6f815deed545"
+name = "Twitch"
+url = "rtmp://live.twitch.tv/app"
+canvas = "landscape"
+enabled = true
+
+[[destinations]]
+id = "bb771c5a-5bb2-4309-9c40-1467751bffad"
+name = "TikTok"
+url = "rtmps://"
+canvas = "portrait"
+enabled = true
+
+[[destinations]]
+id = "433e05b5-4ba6-431c-87c5-300288a67b07"
+name = "Custom"
+url = "rtmp://"
+canvas = "landscape"
+enabled = true
+
+[control]
+enabled = true
+port = 4456
+
+[ui]
+show_landscape = true
+show_portrait = true

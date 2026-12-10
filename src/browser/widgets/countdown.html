@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Weavr built-in widget: countdown. Params (query string):
+     minutes (default 5) or target (ISO date/time, e.g. 2026-12-31T20:00), title, end (text shown at zero),
+     accent (#hex), size (vh, default 14), font -->
+<html><head><meta charset="utf-8"><title>Weavr countdown</title>
+<style>
+  :root { --accent: #2A45C9; --ink: #F2EFE8; --size: 14vh; }
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; flex-direction: column;
+         font-family: var(--font, "Archivo", "Inter", "Helvetica Neue", Arial, sans-serif); color: var(--ink); }
+  .title { font-weight: 600; font-size: calc(var(--size) * .22); letter-spacing: .3em; text-transform: uppercase; color: #9B9994; margin-bottom: 1vh; }
+  .time { font-weight: 800; font-size: var(--size); font-variant-numeric: tabular-nums; letter-spacing: .02em;
+          text-shadow: 0 0 4vh rgba(42,69,201,.55); }
+  .bar { width: 40vw; height: .7vh; background: rgba(242,239,232,.12); margin-top: 2vh; border-radius: 1vh; overflow: hidden; }
+  .fill { height: 100%; width: 100%; background: var(--accent); box-shadow: 0 0 2vh var(--accent); transform-origin: left; }
+  .done .time { animation: pulse 1s ease-in-out infinite alternate; }
+  @keyframes pulse { from { opacity: 1 } to { opacity: .55 } }
+</style></head>
+<body>
+<div class="title" id="title"></div>
+<div class="time" id="time">00:00</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var start = Date.now(), end;
+  function setup() {
+    var t = q.get('target');
+    var parsed = t ? Date.parse(t) : NaN;
+    if (!isNaN(parsed)) { end = parsed; }
+    else { end = start + Math.max(0, parseFloat(q.get('minutes') || '5')) * 60000; }
+    document.getElementById('title').textContent = q.get('title') || 'Starting soon';
+    var a = q.get('accent'); if (a) document.documentElement.style.setProperty('--accent', a);
+    var s = q.get('size'); if (s) document.documentElement.style.setProperty('--size', parseFloat(s) + 'vh');
+    var f = q.get('font'); if (f) document.documentElement.style.setProperty('--font', f);
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var left = Math.max(0, end - Date.now());
+    var s = Math.ceil(left / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    var el = document.getElementById('time');
+    if (left <= 0) { el.textContent = q.get('end') || "We're live!"; document.body.classList.add('done'); }
+    else { el.textContent = (h ? h + ':' + pad(m) : pad(m)) + ':' + pad(sec); document.body.classList.remove('done'); }
+    var total = Math.max(1, end - start);
+    document.getElementById('fill').style.transform = 'scaleX(' + Math.min(1, left / total) + ')';
+  }
+  setup(); tick(); setInterval(tick, 250);
+  window.weavrUpdate = function (o) { for (var k in o) q.set(k, o[k]); start = Date.now(); setup(); tick(); };
+})();
+</script></body></html>

@@ -1,0 +1,60 @@
+[package]
+name = "weavr"
+version = "0.1.0"
+edition = "2021"
+description = "Weavr: a Meld Studio-style live streaming and recording studio for Linux (Wayland), written in Rust"
+license = "MIT"
+default-run = "weavr"
+
+[lib]
+name = "weavr"
+path = "src/lib.rs"
+
+[[bin]]
+name = "weavr"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["wgpu", "wayland", "x11", "default_fonts"] }
+egui = "0.38"
+gstreamer = "0.25"
+gstreamer-app = "0.25"
+gstreamer-video = "0.25"
+ashpd = { version = "0.14", default-features = false, features = ["tokio", "screencast", "file_chooser", "global_shortcuts"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "macros", "time"] }
+tokio-tungstenite = "0.30"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+directories = "6"
+bytemuck = { version = "1", features = ["derive"] }
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+keyring = "4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+ab_glyph = "0.2"
+uuid = { version = "1", features = ["v4", "serde"] }
+parking_lot = "0.12"
+rubato = "0.16"
+egui-phosphor = "0.15"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+
+[profile.dev]
+debug = 0
+
+[profile.dev.package."*"]
+opt-level = 1
+
+# egui-wgpu 0.38.0 with one Weavr patch: debounced swapchain reconfiguration
+# on resize (vendor/egui-wgpu/src/resize_gate.rs), a guard for the NVIDIA 620
+# Wayland swapchain bugs. See README › Troubleshooting › NVIDIA.
+[patch.crates-io]
+egui-wgpu = { path = "vendor/egui-wgpu" }
